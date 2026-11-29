@@ -24,6 +24,8 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final bool isMobile = MediaQuery.of(context).size.width < 600;
+    // Small phones: a slightly smaller title so it fits beside the buttons.
+    final bool isSmall = MediaQuery.of(context).size.width < 430;
     final Color chrome = gpChromeColor(context);
     final Color gold = gpChromeGold(context);
     final String? sectionLabel = sectionForPath(_currentPath(context));
@@ -78,11 +80,11 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
                   children: [
                     Image.asset(
                       'assets/paw_logo_gold.png',
-                      height: isMobile ? 34 : 40,
+                      height: isSmall ? 30 : (isMobile ? 34 : 40),
                       fit: BoxFit.contain,
                       semanticLabel: 'Golden Paw',
                     ),
-                    const SizedBox(width: 10),
+                    SizedBox(width: isSmall ? 7 : 10),
                     Flexible(
                       child: _TitleWithSection(
                         isMobile: isMobile,
@@ -103,12 +105,12 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
                             style: TextStyle(
                               color: Colors.white,
                               fontFamily: 'Outfit',
-                              fontSize: isMobile ? 24 : 28,
+                              fontSize: isSmall ? 20 : (isMobile ? 24 : 28),
                               fontWeight: FontWeight.w700,
                               fontVariations: const [
                                 FontVariation('wght', 700),
                               ],
-                              letterSpacing: 3.0,
+                              letterSpacing: isSmall ? 2.0 : 3.0,
                             ),
                           ),
                         ),
