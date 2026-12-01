@@ -6,14 +6,11 @@ import 'package:gp_faucet/src/brand_colors.dart';
 class UpdatesBox extends StatelessWidget {
   const UpdatesBox({super.key});
 
+  // Always shown at the end of the list, after the latest news.
   static const List<Map<String, String>> pinnedUpdates = [
     {
       'title': 'Need Help or Found an Issue? 🛠️',
       'message': "If you are having any trouble with anything on the site, or spotted something we might have missed, please don't hesitate to get in touch with us! Our contact details are located in the footer.",
-    },
-    {
-      'title': 'TimeWall Payout Update & 2x Pet XP Boost ⏳',
-      'message': "TimeWall payouts are temporarily suspended while Golden Paw completes standard background checks. You can still complete tasks and earn from TimeWall, and Golden Paw's faucet, ads, and daily promos are 100% active and withdrawable! To thank you for your patience, all pets get 2x XP this week!",
     },
   ];
 
@@ -26,9 +23,7 @@ class UpdatesBox extends StatelessWidget {
           .limit(10)
           .snapshots(),
       builder: (context, snapshot) {
-        final List<Map<String, dynamic>> allUpdates = [
-          ...pinnedUpdates,
-        ];
+        final List<Map<String, dynamic>> allUpdates = [];
 
         if (snapshot.hasData && snapshot.data!.docs.isNotEmpty) {
           for (var doc in snapshot.data!.docs) {
@@ -39,6 +34,7 @@ class UpdatesBox extends StatelessWidget {
             }
           }
         }
+        allUpdates.addAll(pinnedUpdates);
 
         return ListenableBuilder(
           listenable: themeProvider,

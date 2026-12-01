@@ -1,0 +1,27 @@
+name: Post site updates
+
+# Puts the updates in content/updates.json into the "Latest updates" box on
+# goldenpaw.dog and in the app. Run by hand from main; safe to run again.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Post the updates
+        working-directory: tools/dogbook
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_GOLDEN_PAW_DATABASE }}
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          cp ../updates/post_updates.mjs .
+          node post_updates.mjs

@@ -83,9 +83,19 @@
       background-color: #121212;
       margin: 0;
     }
+    /* The loader fills the first screen on its own, so visitors only see the
+       logo and spinner. The readable text sits below it (for anyone who
+       scrolls, and for search engines) until the app takes over. */
+    .gp-loader-screen {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .gp-loader-wrapper {
       width: fit-content;
-      margin: 32px auto 8px;
+      margin: 0 auto;
       background-color: #2A2A2A;
       border: 1px solid #3A3A3A;
       border-radius: 24px;
@@ -330,10 +340,12 @@
 </head>
 <body>
   <div id="gp-landing">
+  <div class="gp-loader-screen">
   <div class="gp-loader-wrapper">
     <img class="gp-loader-logo" src="/paw-logo-192.png?v=2" width="160" height="160" alt="Golden Paw" fetchpriority="high">
     <div class="gp-loader-spinner"></div>
     <div class="gp-loader-text">Loading Golden Paw...</div>
+  </div>
   </div>
   <script>
     // Hide the loading screen and landing text once Flutter has drawn its first frame.
