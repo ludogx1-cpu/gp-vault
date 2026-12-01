@@ -322,6 +322,14 @@
         "destination": "/studios/animation/index.html"
       },
       {
+        "source": "/studios/guides",
+        "destination": "/studios/guides/index.html"
+      },
+      {
+        "source": "/studios/guides/",
+        "destination": "/studios/guides/index.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

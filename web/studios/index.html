@@ -15,8 +15,22 @@
     <meta property="og:image" content="https://goldenpaw.dog/studios/studios_banner.png">
     <meta property="og:url" content="https://goldenpaw.dog/studios">
 
+    <meta name="google-adsense-account" content="ca-pub-2047805482197197">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2047805482197197" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="styles.css">
     <script src="shop.js" defer></script>
+    <style>
+        .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; max-width: 1000px; margin: 0 auto; }
+        .guide-links a { display: block; background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.1rem 1.3rem; text-decoration: none; color: var(--text-light); font-size: .93rem; line-height: 1.6; }
+        .guide-links a strong { display: block; color: #FFF; margin-bottom: .3rem; font-size: 1rem; }
+        .guide-links a:hover { background: rgba(212,160,23,.08); }
+        .inside { max-width: 900px; margin: 0 auto; display: grid; gap: 1rem; }
+        .inside article { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.3rem 1.6rem; }
+        .inside h3 { color: #FFF; font-size: 1.08rem; margin-bottom: .5rem; }
+        .inside p, .inside li { color: var(--text-light); font-size: .95rem; line-height: 1.7; }
+        .inside ul { margin: .4rem 0 0 1.2rem; }
+        .inside .price { color: var(--primary-gold); font-weight: 700; }
+    </style>
 </head>
 <body>
     <!-- NAVIGATION -->
@@ -31,6 +45,7 @@
             <a href="/shop/">Shop</a>
             <a href="#services">Services</a>
             <a href="#contact">Contact</a>
+            <a href="/studios/guides/">Guides</a>
             <a href="https://goldenpaw.dog" class="nav-btn" target="_blank" rel="noopener">Play Golden Paw ↗</a>
         </div>
     </nav>
@@ -153,6 +168,26 @@
         <div id="shop-services" class="svc-grid"></div>
         <div class="hero-cta-group" style="margin-top:2rem">
             <a href="/studios/services/" class="btn btn-secondary">Full service details &amp; FAQ →</a>
+        </div>
+    </section>
+
+    <section id="guides" class="shop-section">
+        <div class="section-header">
+            <span class="sub-badge">FREE GUIDES</span>
+            <h2 class="section-title">Guides from the studio</h2>
+            <p class="section-lead">Free, practical guides for dog lovers, small businesses and creators.</p>
+        </div>
+        <div class="guide-links">
+            <a href="/dog-care/puppy-first-week.html"><strong>Your puppy’s first week at home</strong>Settling in, the first nights, toilet training and the first vet visit.</a>
+            <a href="/dog-care/shiba-inu-guide.html"><strong>Living with a Shiba Inu</strong>The breed behind our mascot: personality, exercise, grooming and training.</a>
+            <a href="/dog-care/christmas-dangers-for-dogs.html"><strong>Christmas dangers for dogs</strong>Festive foods, decorations and plants to keep out of reach.</a>
+            <a href="/studios/guides/start-a-dog-walking-business-uk.html"><strong>Starting a dog walking or grooming business</strong>Insurance, licences, pricing and finding your first clients in the UK.</a>
+            <a href="/studios/guides/small-business-website-checklist.html"><strong>Small business website checklist</strong>The 15 things every local business website should have.</a>
+            <a href="/studios/animation/guides/dog-video-to-gif.html"><strong>Turn a video of your dog into a GIF</strong>Free, in your browser, with our Animation Creation Tool.</a>
+        </div>
+        <div class="hero-cta-group" style="margin-top:2rem">
+            <a href="/studios/guides/" class="btn btn-secondary">All guides →</a>
+            <a href="/dog-care/" class="btn btn-secondary">Dog care guide →</a>
         </div>
     </section>
 
