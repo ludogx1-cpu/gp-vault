@@ -7,6 +7,10 @@ import 'screens/ad_hub_page.dart';
 import 'screens/admin_dashboard_page.dart';
 import 'screens/affiliate_links_page.dart';
 import 'screens/blog_page.dart';
+import 'screens/contact_page.dart';
+import 'screens/cookie_policy_page.dart';
+import 'screens/create_ad_page.dart';
+import 'screens/faq_page.dart';
 import 'screens/book_of_dog/book_of_dog_page.dart';
 import 'screens/book_of_dog/book_of_dog_rules_page.dart';
 import 'screens/book_of_dog/dogbook_pages.dart';
@@ -134,6 +138,22 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/blog',
           pageBuilder: (context, state) => const NoTransitionPage(child: BlogPage()),
+        ),
+        GoRoute(
+          path: '/faq',
+          pageBuilder: (context, state) => const NoTransitionPage(child: FAQPage()),
+        ),
+        GoRoute(
+          path: '/contact',
+          pageBuilder: (context, state) => const NoTransitionPage(child: ContactPage()),
+        ),
+        GoRoute(
+          path: '/cookies',
+          pageBuilder: (context, state) => const NoTransitionPage(child: CookiePolicyPage()),
+        ),
+        GoRoute(
+          path: '/ads/create',
+          pageBuilder: (context, state) => const NoTransitionPage(child: CreateAdPage()),
         ),
         GoRoute(
           path: '/promo',

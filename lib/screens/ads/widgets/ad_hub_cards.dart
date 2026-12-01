@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../src/theme_provider.dart';
-import '../../create_ad_page.dart';
 import '../../../widgets/widgets.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
 
@@ -42,12 +42,7 @@ class CampaignCard extends StatelessWidget {
             width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CreateAdPage(),
-                  ),
-                );
+                context.go('/ads/create');
               },
               icon: const Icon(Icons.rocket_launch, color: Colors.white),
               label: const Text(

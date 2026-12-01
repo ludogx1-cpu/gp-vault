@@ -1,9 +1,6 @@
-import '../screens/contact_page.dart';
-import '../screens/faq_page.dart';
-import '../screens/cookie_policy_page.dart';
-import '../screens/blog_page.dart';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../src/theme_provider.dart';
 import 'universal_web_view/universal_web_view.dart';
@@ -97,10 +94,7 @@ class AppFooter extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const BlogPage()),
-                ),
+                onPressed: () => context.go('/blog'),
                 child: Text(
                   "Blog",
                   style: TextStyle(
@@ -143,12 +137,7 @@ class AppFooter extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CookiePolicyPage(),
-                  ),
-                ),
+                onPressed: () => context.go('/cookies'),
                 child: Text(
                   "Cookie Policy",
                   style: TextStyle(
@@ -159,10 +148,7 @@ class AppFooter extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const FAQPage()),
-                ),
+                onPressed: () => context.go('/faq'),
                 child: Text(
                   "FAQ",
                   style: TextStyle(
@@ -173,10 +159,7 @@ class AppFooter extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const ContactPage()),
-                ),
+                onPressed: () => context.go('/contact'),
                 child: Text(
                   "Contact / Help Desk",
                   style: TextStyle(
