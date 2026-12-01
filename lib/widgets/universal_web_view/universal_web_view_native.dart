@@ -250,7 +250,7 @@ class _UniversalWebViewNativeState extends State<UniversalWebViewNative> {
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
         </head>
         <body style="margin:0;">
-          <iframe src="https://goldenpawcrypto.substack.com/embed" width="100%" height="320" style="border: 1px solid #EEE; background: white; border-radius: 8px;" frameborder="0" scrolling="no"></iframe>
+          <iframe src="https://goldenpawstudios.substack.com/embed" width="100%" height="320" style="border: 1px solid #EEE; background: white; border-radius: 8px;" frameborder="0" scrolling="no"></iframe>
         </body>
         </html>
       ''';
