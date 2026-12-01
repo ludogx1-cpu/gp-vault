@@ -182,7 +182,7 @@
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=600"
+            "value": "no-cache"
           }
         ]
       },
