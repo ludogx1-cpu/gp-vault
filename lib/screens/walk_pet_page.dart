@@ -225,6 +225,7 @@ class _WalkPetPageState extends State<WalkPetPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(),
       body: PageWithFooter(
+        showAd: true,
         child: Column(
           children: [
             Padding(

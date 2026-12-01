@@ -5,6 +5,7 @@ export 'app_footer.dart';
 export 'auth_dialog.dart';
 export 'auth_dialog_widget.dart';
 export 'ad_free_gate.dart';
+export 'adsterra_banner.dart';
 export 'banner_ad_placeholder.dart';
 export 'bonus_timer_dialog.dart';
 export 'feature_card.dart';

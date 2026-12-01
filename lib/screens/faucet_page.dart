@@ -145,6 +145,8 @@ class _FaucetPageState extends State<FaucetPage> {
         child: Stack(
           children: [
             PageWithFooter(
+              showAd: true,
+              adWideOnly: true,
               child: MediaQuery(
                 data: MediaQuery.of(context).copyWith(
                   textScaler: TextScaler.linear(

@@ -122,6 +122,7 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
+        showAd: true,
         child: Center(
           child: Container(
             constraints: const BoxConstraints(maxWidth: 800),

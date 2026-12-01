@@ -87,6 +87,9 @@ class _BookOfDogPageState extends State<BookOfDogPage> {
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                     sliver: SliverToBoxAdapter(child: _header(isDark)),
                   ),
+                  const SliverToBoxAdapter(
+                    child: AdsterraBanner(padding: EdgeInsets.only(top: 12)),
+                  ),
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                     sliver: SliverToBoxAdapter(child: _tabs()),

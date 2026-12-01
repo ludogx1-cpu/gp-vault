@@ -21,6 +21,7 @@ class _RewardHistoryPageState extends State<RewardHistoryPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(),
       body: PageWithFooter(
+        showAd: true,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 800),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'universal_web_view.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Captchas load from the real hosted page so Cloudflare/hCaptcha see the
 /// genuine goldenpaw.dog origin. They also need the WebView's own user agent
@@ -56,6 +57,23 @@ class _UniversalWebViewNativeState extends State<UniversalWebViewNative> {
           controller.platform as AndroidWebViewController,
           true,
         );
+      }
+      if (widget.viewType.startsWith('adsterra-')) {
+        // Ad clicks open in the phone's browser instead of inside the small ad box.
+        controller.setNavigationDelegate(NavigationDelegate(
+          onNavigationRequest: (request) {
+            final uri = Uri.tryParse(request.url);
+            if (!request.isMainFrame ||
+                uri == null ||
+                uri.scheme == 'about' ||
+                uri.scheme == 'data' ||
+                uri.host == 'goldenpaw.dog') {
+              return NavigationDecision.navigate;
+            }
+            launchUrl(uri, mode: LaunchMode.externalApplication);
+            return NavigationDecision.prevent;
+          },
+        ));
       }
       _controller = controller;
       _isSupported = true;
@@ -329,11 +347,11 @@ class _UniversalWebViewNativeState extends State<UniversalWebViewNative> {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
-          body { margin: 0; padding: 0; overflow: hidden; background: transparent; display: flex; justify-content: center; align-items: center; }
+          body { margin: 0; padding: 0; overflow: hidden; background: transparent; display: flex; justify-content: center; align-items: center; font-size: 0; line-height: 0; }
         </style>
       </head>
       <body>
-        <script>
+        <script data-cfasync="false">
           if (typeof atAsyncOptions !== 'object') var atAsyncOptions = [];
           atAsyncOptions.push({
             key: '$key',
@@ -345,7 +363,9 @@ class _UniversalWebViewNativeState extends State<UniversalWebViewNative> {
           var script = document.createElement('script');
           script.type = 'text/javascript';
           script.async = true;
-          script.src = 'https://landslidegraphsystems.com/$key/invoke.js';
+          script.src = 'https://bauval.org/22/$key';
+          script.fetchPriority = 'high';
+          script.setAttribute('data-cfasync', 'false');
           document.getElementsByTagName('head')[0].appendChild(script);
         </script>
         <div id="atContainer-$key"></div>

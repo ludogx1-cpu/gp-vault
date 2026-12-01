@@ -26,6 +26,7 @@ class FAQPage extends StatelessWidget {
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
+        showAd: true,
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(20),

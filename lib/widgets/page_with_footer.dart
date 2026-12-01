@@ -1,10 +1,23 @@
 import 'app_footer.dart';
+import 'adsterra_banner.dart';
 import 'package:flutter/material.dart';
 import '../src/theme_provider.dart';
 
 class PageWithFooter extends StatelessWidget {
   final Widget child;
-  const PageWithFooter({super.key, required this.child});
+
+  /// Shows an Adsterra banner above the footer (hidden for Ad-Free players).
+  final bool showAd;
+
+  /// With [showAd], only show the banner on wide screens.
+  final bool adWideOnly;
+
+  const PageWithFooter({
+    super.key,
+    required this.child,
+    this.showAd = false,
+    this.adWideOnly = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +46,12 @@ class PageWithFooter extends StatelessWidget {
                         // Keep the page content first. When the content is
                         // shorter than the viewport the footer will be pushed
                         // to the bottom by the ConstrainedBox minHeight.
-                        child,
+                        Column(
+                          children: [
+                            child,
+                            if (showAd) AdsterraBanner(wideOnly: adWideOnly),
+                          ],
+                        ),
                         const AppFooter(),
                       ],
                     ),
