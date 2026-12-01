@@ -33,7 +33,25 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --no-pub
-      - run: flutter test --no-pub
+      - name: flutter test (retries native-asset download glitches)
+        shell: bash
+        run: |
+          # package:sqlite3 downloads a native library while building test
+          # assets. That download sometimes fails on GitHub runners, so retry
+          # only that failure (up to 3 attempts). Real test failures fail at once.
+          for attempt in 1 2 3; do
+            set +e
+            flutter test --no-pub 2>&1 | tee test-output.log
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then exit 0; fi
+            if ! grep -q "Building assets for package:sqlite3 failed" test-output.log; then
+              exit "$status"
+            fi
+            echo "::warning::sqlite3 native asset download failed (attempt $attempt of 3), retrying..."
+            sleep 15
+          done
+          exit 1
       - run: flutter build web --release --no-wasm-dry-run --no-pub
   firestore-rules:
     runs-on: ubuntu-latest
