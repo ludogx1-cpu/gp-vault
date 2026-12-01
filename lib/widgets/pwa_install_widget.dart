@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../api_constants.dart';
 import '../src/pwa_interop.dart' if (dart.library.html) '../src/pwa_interop_web.dart';
@@ -15,6 +16,7 @@ class PwaInstallWidget extends StatefulWidget {
 class _PwaInstallWidgetState extends State<PwaInstallWidget> {
   bool _isVisible = false;
   bool _isIOS = false;
+  bool _isDesktop = false;
 
   @override
   void initState() {
@@ -34,6 +36,10 @@ class _PwaInstallWidgetState extends State<PwaInstallWidget> {
     if (mounted) {
       setState(() {
         _isIOS = isIosWeb;
+        // Chrome extensions only install on desktop browsers.
+        _isDesktop = userAgent == TargetPlatform.windows ||
+            userAgent == TargetPlatform.macOS ||
+            userAgent == TargetPlatform.linux;
         _isVisible = true; // Always visible on Web so users can download/install
       });
     }
@@ -124,7 +130,9 @@ class _PwaInstallWidgetState extends State<PwaInstallWidget> {
           Text(
             _isIOS
                 ? "Add Golden Paw to your home screen for notifications and daily promo codes."
-                : "Install the web app or the Android app for notifications and daily promo codes.",
+                : _isDesktop
+                    ? "Install the web app, the Android app or the Chrome extension for notifications and daily promo codes."
+                    : "Install the web app or the Android app for notifications and daily promo codes.",
             style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.3),
           ),
           const SizedBox(height: 14),
@@ -199,6 +207,38 @@ class _PwaInstallWidgetState extends State<PwaInstallWidget> {
               ),
             ),
           ),
+          if (_isDesktop) ...[
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              height: 42,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  launchUrl(
+                    Uri.parse(ApiConstants.chromeExtensionUrl),
+                    mode: LaunchMode.externalApplication,
+                  );
+                },
+                icon: const Icon(Icons.extension, color: kGold, size: 18),
+                label: const Text(
+                  "Add Chrome extension",
+                  style: TextStyle(
+                    color: kGold,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: kCharcoal,
+                  side: const BorderSide(color: kGold),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  elevation: 2,
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     )));

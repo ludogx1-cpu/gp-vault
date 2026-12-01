@@ -10,4 +10,8 @@ class ApiConstants {
 
   static const String apkDownloadUrl =
       'https://github.com/ludogx1-cpu/gp-vault/releases/latest/download/GoldenPaw-universal.apk';
+
+  /// Golden Paw: Pet & Faucet on the Chrome Web Store.
+  static const String chromeExtensionUrl =
+      'https://chromewebstore.google.com/detail/jipbdgaalpfljnaboeoanbfhhbjpnfli';
 }

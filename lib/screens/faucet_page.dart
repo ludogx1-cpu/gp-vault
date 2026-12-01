@@ -145,8 +145,6 @@ class _FaucetPageState extends State<FaucetPage> {
         child: Stack(
           children: [
             PageWithFooter(
-              showAd: true,
-              adWideOnly: true,
               child: MediaQuery(
                 data: MediaQuery.of(context).copyWith(
                   textScaler: TextScaler.linear(
@@ -246,6 +244,13 @@ class _FaucetPageState extends State<FaucetPage> {
 
                       const BonusTimersCard(),
                       const SizedBox(height: 25),
+
+                      // Wide screens only: the claim card already has a
+                      // 300x250 Adsterra slot. Hidden for Ad-Free players.
+                      const AdsterraBanner(
+                        wideOnly: true,
+                        padding: EdgeInsets.only(bottom: 25),
+                      ),
 
 
                       const NewsletterSubscribeWidget(),
