@@ -21,7 +21,6 @@ class _RewardHistoryPageState extends State<RewardHistoryPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(),
       body: PageWithFooter(
-        showAd: true,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 800),
@@ -52,7 +51,9 @@ class _RewardHistoryPageState extends State<RewardHistoryPage> {
                     "A complete, immutable log of all your Golden Paw rewards.",
                     style: TextStyle(fontSize: 16, color: Colors.grey),
                   ),
-                  const SizedBox(height: 30),
+                  const AdsterraBanner(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                  ),
                   if (user == null)
                     const Center(child: Text("Please log in to view your reward history."))
                   else

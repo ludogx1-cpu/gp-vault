@@ -54,7 +54,6 @@ class _ReferralPageState extends State<ReferralPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
-        showAd: true,
         child: ListenableBuilder(
           listenable: themeProvider,
           builder: (context, _) {
@@ -134,7 +133,9 @@ class _ReferralPageState extends State<ReferralPage> {
                     const SizedBox(height: 24),
                     _buildUseCodeBox(titleColor),
                   ],
-                  const SizedBox(height: 40),
+                  const AdsterraBanner(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                  ),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(

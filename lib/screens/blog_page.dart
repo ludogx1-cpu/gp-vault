@@ -465,7 +465,6 @@ Thank you all for your patience and support!''',
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
-        showAd: true,
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: ListenableBuilder(
@@ -504,7 +503,9 @@ Thank you all for your patience and support!''',
                     ),
                     const SizedBox(height: 20),
                     const NewsletterSubscribeWidget(),
-                    const SizedBox(height: 30),
+                    const AdsterraBanner(
+                      padding: EdgeInsets.symmetric(vertical: 24),
+                    ),
                     TabBar(
                       controller: _tabController,
                       isScrollable: true,

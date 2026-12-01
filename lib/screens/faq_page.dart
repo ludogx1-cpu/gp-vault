@@ -26,7 +26,6 @@ class FAQPage extends StatelessWidget {
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
-        showAd: true,
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(20),
@@ -57,7 +56,9 @@ class FAQPage extends StatelessWidget {
                           color: titleColor,
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      const AdsterraBanner(
+                        padding: EdgeInsets.only(bottom: 20),
+                      ),
                       ExpansionTile(
                         collapsedIconColor: titleColor,
                         iconColor: titleColor,

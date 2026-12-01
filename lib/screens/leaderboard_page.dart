@@ -122,7 +122,6 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
-        showAd: true,
         child: Center(
           child: Container(
             constraints: const BoxConstraints(maxWidth: 800),
@@ -137,7 +136,9 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
                 ),
                 const SizedBox(height: 24),
                 _buildPrizeCard(),
-                const SizedBox(height: 24),
+                const AdsterraBanner(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                ),
                 
                 if (_isLoading)
                   const Center(child: CircularProgressIndicator())
