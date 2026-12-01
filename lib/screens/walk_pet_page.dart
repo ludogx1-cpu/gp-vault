@@ -225,7 +225,6 @@ class _WalkPetPageState extends State<WalkPetPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(),
       body: PageWithFooter(
-        showAd: true,
         child: Column(
           children: [
             Padding(
@@ -277,7 +276,9 @@ class _WalkPetPageState extends State<WalkPetPage> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
+            const AdsterraBanner(
+              padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            ),
 
             // Map Area
             Expanded(
