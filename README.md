@@ -156,6 +156,20 @@ Every push and pull request triggers the GitHub Actions workflow (`.github/workf
 
 ---
 
+## 💛 Supporters
+
+Golden Paw is built by one person in England and kept running by people who chip in. Thank you! 🐾
+
+Sponsors at any level (monthly or one-time) are listed here.
+
+| Supporter | Since |
+|-----------|-------|
+| *Be the first!* [Sponsor on GitHub](https://github.com/sponsors/ludogx1-cpu) | |
+
+Want to help? [Sponsor on GitHub](https://github.com/sponsors/ludogx1-cpu) or [join us on Patreon](https://www.patreon.com/cw/goldenpawhub).
+
+---
+
 ## 🤝 Contributing
 
 1. Follow the modularization pattern: large widget files (>400 LOC) should be broken into sub-widgets under a named subdirectory (e.g., `lib/widgets/pet/`).

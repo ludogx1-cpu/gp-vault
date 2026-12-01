@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../src/theme_provider.dart';
-import 'universal_web_view/universal_web_view.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
 
 class AppFooter extends StatelessWidget {
@@ -276,20 +275,27 @@ class AppFooter extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              return Center(
-                child: SizedBox(
-                  width: 114,
-                  height: 32,
-                  child: UniversalWebView.create(
-                    viewType: 'github-sponsors-iframe',
-                    width: 114,
-                    height: 32,
-                  ),
-                ),
-              );
-            },
+          // A real button (not GitHub's embedded widget, whose taps didn't
+          // reach GitHub) that opens the Sponsors page in a new tab.
+          Center(
+            child: OutlinedButton.icon(
+              onPressed: () {
+                launchUrl(
+                  Uri.parse('https://github.com/sponsors/ludogx1-cpu'),
+                  mode: LaunchMode.externalApplication,
+                );
+              },
+              icon: const Icon(Icons.favorite_border, size: 16, color: Color(0xFFDB61A2)),
+              label: Text(
+                'Sponsor',
+                style: TextStyle(color: gpChromeText(context), fontWeight: FontWeight.w600, fontSize: 13),
+              ),
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(color: gpChromeText(context).withValues(alpha: 0.35)),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+              ),
+            ),
           ),
           const SizedBox(height: 8),
           Container(height: 1, width: 250, color: kGold.shade700),
