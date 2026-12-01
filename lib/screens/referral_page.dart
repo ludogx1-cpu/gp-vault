@@ -54,6 +54,7 @@ class _ReferralPageState extends State<ReferralPage> {
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
+        showAd: true,
         child: ListenableBuilder(
           listenable: themeProvider,
           builder: (context, _) {

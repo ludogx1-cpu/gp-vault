@@ -465,6 +465,7 @@ Thank you all for your patience and support!''',
     return AppScaffold(
       appBar: const GlobalAppBar(showBackArrow: true),
       body: PageWithFooter(
+        showAd: true,
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: ListenableBuilder(
