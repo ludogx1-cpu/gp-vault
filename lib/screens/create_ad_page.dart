@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 // Since this is a sub-page, we import your main file so we can use your custom header!
 import '../widgets/widgets.dart';
@@ -100,8 +101,9 @@ class _CreateAdPageState extends State<CreateAdPage> {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                         // The user saves the draft and returns to the Ad Hub to buy the slot
-                        Navigator.pop(context);
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                        final messenger = ScaffoldMessenger.of(context);
+                        context.go('/ads');
+                        messenger.showSnackBar(const SnackBar(
                           content: Text("Campaign Draft Saved! Select an Ad Slot to purchase."), 
                           backgroundColor: Colors.green
                         ));

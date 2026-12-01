@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'dart:async';
@@ -150,7 +151,7 @@ class _AdHubPageState extends State<AdHubPage> {
                   ),
                   const SizedBox(height: 20),
                   ElevatedButton(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () => context.canPop() ? context.pop() : context.go('/'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: kGold,
                     ),

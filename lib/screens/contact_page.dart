@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../src/theme_provider.dart';
 import '../widgets/widgets.dart';
@@ -204,7 +205,7 @@ class ContactPage extends StatelessWidget {
                         backgroundColor: kGold,
                         foregroundColor: Colors.black87,
                       ),
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => context.canPop() ? context.pop() : context.go('/'),
                       child: const Text(
                         "Back",
                         style: TextStyle(fontWeight: FontWeight.bold),
