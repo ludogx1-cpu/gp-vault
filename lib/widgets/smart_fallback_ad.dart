@@ -1,8 +1,8 @@
 import '../screens/affiliate_links_page.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../screens/ad_hub_page.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../src/theme_provider.dart';
@@ -49,10 +49,7 @@ class SmartFallbackAd extends StatelessWidget {
             // 1. 10% chance to show the "Buy an Ad" banner
             if (Random().nextInt(100) < 10) {
               return InkWell(
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AdHubPage()),
-                ),
+                onTap: () => context.go('/ads'),
                 child: Container(
                   width: width,
                   height: height,
