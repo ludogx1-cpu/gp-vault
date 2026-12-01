@@ -212,23 +212,25 @@ class _StakingPageState extends State<StakingPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               if (kIsWeb) const SizedBox(height: 80),
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: SizedBox(
-                                  width: 728,
-                                  height: 90,
-                                  child: Stack(
-                                    children: [
-                                      const SmartFallbackAd(
-                                        width: 728,
-                                        height: 90,
-                                      ),
-                                      UniversalWebView.create(
-                                        viewType: 'adsterra-728x90',
-                                        width: 728,
-                                        height: 90,
-                                      ),
-                                    ],
+                              AdFreeGate(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: SizedBox(
+                                    width: 728,
+                                    height: 90,
+                                    child: Stack(
+                                      children: [
+                                        const SmartFallbackAd(
+                                          width: 728,
+                                          height: 90,
+                                        ),
+                                        UniversalWebView.create(
+                                          viewType: 'adsterra-728x90',
+                                          width: 728,
+                                          height: 90,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -272,10 +274,12 @@ class _StakingPageState extends State<StakingPage> {
                   top: 100,
                   width: 160,
                   height: 300,
-                  child: UniversalWebView.create(
-                    viewType: 'adsterra-160x300',
-                    width: 160,
-                    height: 300,
+                  child: AdFreeGate(
+                    child: UniversalWebView.create(
+                      viewType: 'adsterra-160x300',
+                      width: 160,
+                      height: 300,
+                    ),
                   ),
                 ),
               ],
