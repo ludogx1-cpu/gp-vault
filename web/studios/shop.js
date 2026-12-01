@@ -68,6 +68,15 @@ window.GP_SHOP = {
       price: '£4',
       blurb: '30 printable pages of Golden Paw colouring, mazes and puzzles for all ages.',
       stripe: '',
+      preview: '/shop/previews/colouring.jpg',
+      previewNote: 'The cover and three example pages.',
+      details: [
+        'PDF, 30 A4 pages, print at home',
+        'All 8 Shiba life stages to colour, plus the kennel and a garden scene',
+        'Mazes, word searches, dot-to-dots, puzzles, a quiz and an answers page',
+        'Draw-your-dog, dog profile and design-a-collar pages, and a certificate',
+      ],
+      licence: 'Print as many copies as you like for your own family.',
     },
     {
       id: 'portrait',
