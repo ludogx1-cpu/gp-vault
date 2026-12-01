@@ -15,6 +15,7 @@ const gpawsRoutes = require('./src/routes/gpawsRoutes');
 const leaderboardRoutes = require('./src/routes/leaderboardRoutes');
 const emailRoutes = require('./src/routes/emailRoutes');
 const promoRoutes = require('./src/routes/promoRoutes');
+const stripeRoutes = require('./src/routes/stripeRoutes');
 const referralRoutes = require('./src/routes/referralRoutes');
 const { startWeeklyResetService } = require('./src/services/weeklyResetService');
 const { startPromoCronService } = require('./src/services/promoCronService');
@@ -25,6 +26,9 @@ const { startStakingCronService } = require('./src/services/stakingCronService')
 const { startTreasuryMonitorService } = require('./src/services/treasuryMonitorService');
 const app = express();
 app.set('trust proxy', 1); // Trust the first proxy (Render) to fix X-Forwarded-For rate limit errors
+// Stripe needs the raw request body to verify webhook signatures, so this
+// route is mounted before the JSON parser.
+app.use('/stripe', stripeRoutes);
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 

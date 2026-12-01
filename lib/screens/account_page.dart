@@ -8,6 +8,7 @@ import '../widgets/widgets.dart';
 import 'account/account_profile_card.dart';
 import 'account/account_withdraw_card.dart';
 import 'account/account_bank_card.dart';
+import 'account/account_ad_free_card.dart';
 import 'account/account_history_card.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
 
@@ -316,6 +317,17 @@ class _AccountPageState extends State<AccountPage> {
                                               },
                                             ),
                                           ),
+                                        );
+                                      },
+                                    ),
+
+                                    const SizedBox(height: 25),
+
+                                    ListenableBuilder(
+                                      listenable: themeProvider,
+                                      builder: (context, _) {
+                                        return AccountAdFreeCard(
+                                          isDark: themeProvider.isDarkMode,
                                         );
                                       },
                                     ),

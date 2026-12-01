@@ -1,4 +1,5 @@
 import 'smart_fallback_ad.dart';
+import '../src/user_provider.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:async';
@@ -17,6 +18,8 @@ class InterstitialAdDialog extends StatefulWidget {
   /// Shows the dialog if the cooldown has passed. Returns true if the user
   /// should proceed (either skipped due to cooldown, or watched and continued).
   static Future<bool?> showIfReady(BuildContext context) async {
+    // Golden Paw Ad-Free players skip the sponsor break.
+    if (UserProvider.adFree.value) return true;
     final now = DateTime.now();
     if (_lastShownTime != null) {
       if (now.difference(_lastShownTime!) < _cooldown) {

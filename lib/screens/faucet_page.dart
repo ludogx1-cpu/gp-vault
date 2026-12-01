@@ -163,8 +163,12 @@ class _FaucetPageState extends State<FaucetPage> {
                         if (kIsWeb) const SizedBox(height: 80), // Keep content below the app header
                         // Android app only: one native ad. No banner ads on the web.
                         if (!kIsWeb) ...[
-                          const AdMobNativeCard(),
-                          const SizedBox(height: 20),
+                          const AdFreeGate(
+                            child: Padding(
+                              padding: EdgeInsets.only(bottom: 20),
+                              child: AdMobNativeCard(),
+                            ),
+                          ),
                         ],
                       ],
 
