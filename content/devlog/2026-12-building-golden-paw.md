@@ -14,11 +14,11 @@ I'm building it in the open, so here's an honest look at the last couple of week
 
 **Golden paws.** While you play, little golden paws now peek out from the edges of the screen. Tap one to collect a GPAW, a loyalty point that just says "thanks for being part of the pack". There are only ever up to five an hour, so spotting one feels like a small treat rather than a chore.
 
-**A kennel.** Your Shiba now has a kennel in the corner of the screen. When it gets sleepy, it trots over and curls up inside. In dark mode, a warm light glows in the doorway. It's a tiny detail, but it's the one people mention most.
+**A kennel.** Your Shiba now has a kennel in the corner of the screen. When it gets sleepy, it trots over and curls up inside. In dark mode, a warm light glows in the doorway. It's a tiny detail, but it's one of my favourites.
 
 **A calmer, cleaner site.** I cut the adverts right back, gave everything one rich gold colour, added a proper light mode, and rebuilt the home page so the dogs come first.
 
-**A little shop.** Golden Paw Studios now sells a few printable things for dog owners, like a Dog Care Planner, Dog Walk Bingo cards to play on walks, a Shiba wallpaper pack and a new 30-page colouring and activity book. Everyone gets the same game for free; the shop just helps keep the lights on.
+**A little shop.** Golden Paw Studios now sells a few printable things for dog owners, like a Dog Care Planner, Dog Walk Bingo cards to play on walks, a Shiba wallpaper pack, with a 30-page colouring and activity book on the way. Everyone gets the same game for free; the shop just helps keep the lights on.
 
 ## What I learned
 
