@@ -19,6 +19,13 @@ class RootGatekeeper extends StatelessWidget {
             body: Center(child: CircularProgressIndicator(color: kGold)),
           );
         }
+        if (snapshot.hasData && kIsWeb) {
+          // On the website everyone lands on the landing page first; for
+          // signed-in visitors its buttons go straight to their Shiba.
+          return LandingPage(
+            onAuthTrigger: (ctx, _) => ctx.go('/faucet'),
+          );
+        }
         if (snapshot.hasData) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (GoRouterState.of(context).uri.path == '/') {
