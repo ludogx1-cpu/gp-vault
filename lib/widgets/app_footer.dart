@@ -189,7 +189,7 @@ class AppFooter extends StatelessWidget {
               TextButton(
                 onPressed: () {
                   launchUrl(
-                    Uri.parse('https://www.patreon.com/cw/goldenpawhub'),
+                    Uri.parse('https://www.patreon.com/c/goldenpawstudios'),
                     mode: LaunchMode.externalApplication,
                   );
                 },
