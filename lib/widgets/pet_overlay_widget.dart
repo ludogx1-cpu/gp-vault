@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import '../api_constants.dart';
 import '../src/firebase_service.dart';
+import '../src/user_provider.dart';
 import '../utils/pet_events.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -1087,7 +1088,7 @@ class _PetOverlayWidgetState extends State<PetOverlayWidget>
       if (data['success']) {
         int clicks = data['clicks'] ?? 0;
         if (clicks % 5 == 0) {
-          _launchSmartlink();
+          _offerSmartlink();
         }
         _fetchPetStatus();
         PetEvents.notifyStatusChanged();
@@ -1097,9 +1098,23 @@ class _PetOverlayWidgetState extends State<PetOverlayWidget>
     }
   }
 
+  /// Every 5th fetch, offer (never force) the Adsterra Smartlink. Opening it
+  /// gives no reward, and Golden Paw Ad-Free players never see it.
+  void _offerSmartlink() {
+    if (UserProvider.adFree.value || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text("🐾 Sponsored: take a look at today's partner offer"),
+        duration: const Duration(seconds: 6),
+        action: SnackBarAction(label: 'Open', onPressed: _launchSmartlink),
+      ),
+    );
+  }
+
   Future<void> _launchSmartlink() async {
+    // Adsterra Smartlink_3 (ID 30107237, mainstream, no adult ads).
     final url = Uri.parse(
-      'https://landslidegraphsystems.com/yb0uurni?key=a7a2f7a7dae98e1083902b1e7285bdad',
+      'https://asiafilm.org/4/a7a2f7a7dae98e1083902b1e7285bdad',
     );
     if (await canLaunchUrl(url)) {
       await launchUrl(url, mode: LaunchMode.externalApplication);
