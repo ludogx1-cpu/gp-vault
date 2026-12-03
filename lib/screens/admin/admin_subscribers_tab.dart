@@ -7,8 +7,9 @@ import 'package:http/http.dart' as http;
 import '../../api_constants.dart';
 import '../../src/firebase_service.dart';
 
-/// Newsletter sign-ups. "Copy all emails" puts one email per line on the
-/// clipboard, ready to paste into Substack (Subscribers → Add subscribers).
+/// Older newsletter sign-ups saved by the site before the newsletter boxes
+/// switched to Substack's own form. "Copy all emails" puts one email per
+/// line on the clipboard, ready to paste into Substack (Subscribers → Add subscribers).
 class AdminSubscribersTab extends StatefulWidget {
   const AdminSubscribersTab({super.key});
 
@@ -77,9 +78,9 @@ class _AdminSubscribersTabState extends State<AdminSubscribersTab> {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
         const Text(
-          'People who signed up in a newsletter box on the site. To send them Golden Paw News with Substack: '
-          'copy the emails, then in Substack go to Subscribers → Add subscribers → paste. '
-          'Only import people from this list.',
+          'The newsletter boxes on the site now use Substack\'s own form, so new sign-ups go straight onto '
+          'the Golden Paw Studios Substack and nothing needs importing. This list only holds older sign-ups '
+          'saved by the site. To add them: copy the emails, then in Substack go to Subscribers → Add subscribers → paste.',
           style: TextStyle(fontSize: 13, color: Colors.grey),
         ),
         const SizedBox(height: 12),

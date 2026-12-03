@@ -166,7 +166,7 @@ Sponsors at any level (monthly or one-time) are listed here.
 |-----------|-------|
 | *Be the first!* [Sponsor on GitHub](https://github.com/sponsors/ludogx1-cpu) | |
 
-Want to help? [Sponsor on GitHub](https://github.com/sponsors/ludogx1-cpu) or [join us on Patreon](https://www.patreon.com/cw/goldenpawhub).
+Want to help? [Sponsor on GitHub](https://github.com/sponsors/ludogx1-cpu) or [join us on Patreon](https://www.patreon.com/c/goldenpawstudios).
 
 ---
 

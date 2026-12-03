@@ -85,10 +85,10 @@ void registerWebViews() {
     // ignore: undefined_prefixed_name
     ui.platformViewRegistry.registerViewFactory('substack-embed', (int viewId) {
       final iframe = web.HTMLIFrameElement();
-      iframe.setAttribute('src', 'https://goldenpawcrypto.substack.com/embed');
+      iframe.setAttribute('src', 'https://goldenpawstudios.substack.com/embed');
       iframe.setAttribute('width', '100%');
       iframe.setAttribute('height', '320');
-      iframe.setAttribute('style', 'border: 1px solid #EEE; background: white; border-radius: 8px;');
+      iframe.setAttribute('style', 'border: none; background: #171717; width: 100%; height: 100%;');
       iframe.setAttribute('frameborder', '0');
       iframe.setAttribute('scrolling', 'no');
       return iframe;
