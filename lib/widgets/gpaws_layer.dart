@@ -44,8 +44,11 @@ class _GpawsLayerState extends State<GpawsLayer> with WidgetsBindingObserver, Ti
 
   late final AnimationController _peek =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
+  // Runs only while a paw is on screen (see _startWiggle/_stopWiggle). A
+  // controller left repeating keeps Flutter drawing a new frame every vsync
+  // on every page, even when nothing visible is moving.
   late final AnimationController _wiggle =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat(reverse: true);
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
   late final AnimationController _burst =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
   Offset? _burstAt;
@@ -86,10 +89,20 @@ class _GpawsLayerState extends State<GpawsLayer> with WidgetsBindingObserver, Ti
     _timer = Timer(d, _askForPaw);
   }
 
+  void _startWiggle() {
+    if (!_wiggle.isAnimating) _wiggle.repeat(reverse: true);
+  }
+
+  void _stopWiggle() {
+    _wiggle.stop();
+    _wiggle.value = 0;
+  }
+
   void _clearPaw() {
     if (!mounted) return;
     setState(() => _pawId = null);
     _peek.value = 0;
+    _stopWiggle();
   }
 
   Future<void> _askForPaw() async {
@@ -132,6 +145,7 @@ class _GpawsLayerState extends State<GpawsLayer> with WidgetsBindingObserver, Ti
       _tilt = (_random.nextDouble() - 0.5) * 0.6;
     });
     _peek.forward(from: 0);
+    _startWiggle();
     final left = expires.difference(DateTime.now());
     _schedule(left.isNegative ? const Duration(seconds: 5) : left + const Duration(seconds: 2));
   }
@@ -144,6 +158,7 @@ class _GpawsLayerState extends State<GpawsLayer> with WidgetsBindingObserver, Ti
       _burstAt = at;
       _pawId = null;
     });
+    _stopWiggle();
     _burst.forward(from: 0).whenComplete(() {
       if (mounted) setState(() => _burstAt = null);
     });

@@ -52,6 +52,12 @@
   <link rel="icon" type="image/png" href="/favicon.png?v=5">
   <!-- The loading-screen logo is the first big thing painted (LCP). -->
   <link rel="preload" as="image" href="/paw-logo-192.png?v=2" fetchpriority="high">
+  <!-- Open the connection to gstatic early: the Flutter engine (canvaskit)
+       and the Firebase SDK both load from there on every visit. Two hints
+       because canvaskit.wasm is fetched with CORS and the scripts are not.
+       Nothing is downloaded and no cookies are sent by these. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com">
 
   <!-- Consent gate. Deferred so it never blocks rendering; nothing Google or
        advertising loads before it runs (the app waits for gpAnalyticsAllowed). -->
