@@ -88,7 +88,7 @@ jobs:
       - name: Build Android Release APKs
         run: |
           mkdir -p dist
-          # 1. Build split-per-abi APKs (under 30MB for IzzyOnDroid)
+          # 1. Build split-per-abi APKs (smaller per-device downloads)
           flutter build apk --release --split-per-abi
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk dist/GoldenPaw-arm64-v8a.apk
           cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk dist/GoldenPaw-armeabi-v7a.apk
@@ -135,6 +135,5 @@ jobs:
             - `GoldenPaw-arm64-v8a.apk` (Recommended for modern phones, under 30MB)
             - `GoldenPaw-universal.apk` (All architectures combined)
             - Compatible with Android 5.0+ (API 21+).
-            - F-Droid / IzzyOnDroid compatible release artifacts.
           draft: false
           prerelease: false
