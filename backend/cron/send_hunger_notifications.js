@@ -50,7 +50,7 @@ async function sendHungerNotifications() {
   };
   
   try {
-    const response = await admin.messaging().sendMulticast(payload);
+    const response = await admin.messaging().sendEachForMulticast(payload);
     console.log(`${response.successCount} messages were sent successfully.`);
     if (response.failureCount > 0) {
       const failedTokens = [];
