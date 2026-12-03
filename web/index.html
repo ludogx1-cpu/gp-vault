@@ -432,6 +432,42 @@
   </main>
   </div>
 
+  <script>
+    // Cloudflare Zaraz's consent banner wraps each checkbox's <label> around an
+    // expandable <details> section, which screen readers and accessibility checks
+    // don't count as a name. Give each checkbox a short name from its heading.
+    // This only adds aria-label attributes; consent choices are untouched.
+    (function () {
+      function nameCheckboxes(root) {
+        try {
+          root.querySelectorAll('input.cf-checkbox:not([aria-label])').forEach(function (box) {
+            var summary = box.id && root.querySelector('label[for="' + box.id + '"] summary');
+            if (!summary) return;
+            var first = summary.firstChild;
+            var name = (first && first.nodeType === 3 ? first.textContent : summary.textContent).trim();
+            if (name) box.setAttribute('aria-label', name);
+          });
+        } catch (e) { /* never let this get in the way of the banner */ }
+      }
+      function watch(host) {
+        var root = host.shadowRoot;
+        if (!root || host.__gpConsentLabels) return;
+        host.__gpConsentLabels = true;
+        nameCheckboxes(root);
+        new MutationObserver(function () { nameCheckboxes(root); })
+          .observe(root, { childList: true, subtree: true });
+      }
+      function scan() {
+        for (var el = document.body.firstElementChild; el; el = el.nextElementSibling) {
+          if (el.tagName === 'DIV') watch(el);
+        }
+      }
+      new MutationObserver(scan).observe(document.body, { childList: true });
+      // The banner's shadow root can be attached just after its host is added.
+      [500, 2000, 5000].forEach(function (ms) { setTimeout(scan, ms); });
+    })();
+  </script>
+
   <script src="flutter_bootstrap.js?v=6" async></script>
 
 </body>
