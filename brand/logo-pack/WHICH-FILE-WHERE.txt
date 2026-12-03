@@ -17,6 +17,7 @@ Banners and headers
   X / Twitter header (1500x500):       header-x-twitter-1500x500.png
   Facebook cover (1640x624):           cover-facebook-1640x624.png
   YouTube channel banner (2048x1152):  banner-youtube-2048x1152.png
+  Substack header (2688x512):          header-substack-2688x512.png
   Link previews / Open Graph (1200x630): share-image-1200x630.png
   Logo with name, e.g. email signature: wordmark-1000x300.png
 
