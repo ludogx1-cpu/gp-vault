@@ -357,9 +357,15 @@ class PulsatingSecurityText extends StatefulWidget {
   State<PulsatingSecurityText> createState() => _PulsatingSecurityTextState();
 }
 
+/// Pulses only while it is on screen. The footer sits at the bottom of long
+/// pages, and a pulse left running while scrolled out of view still makes
+/// Flutter draw a new frame of the whole page on every screen refresh.
 class _PulsatingSecurityTextState extends State<PulsatingSecurityText>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  ScrollPosition? _position;
+  bool _reduceMotion = false;
+  Size _screen = Size.zero;
 
   @override
   void initState() {
@@ -367,56 +373,98 @@ class _PulsatingSecurityTextState extends State<PulsatingSecurityText>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Respect the device's "reduce motion" setting: show the text steady
+    // (fully lit) instead of pulsing.
+    _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _screen = MediaQuery.sizeOf(context);
+    final position = Scrollable.maybeOf(context)?.position;
+    if (!identical(position, _position)) {
+      _position?.removeListener(_updatePulse);
+      _position = position;
+      _position?.addListener(_updatePulse);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _updatePulse());
+  }
+
+  bool _onScreen() {
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return false;
+    final rect = box.localToGlobal(Offset.zero) & box.size;
+    return rect.overlaps(Offset.zero & _screen);
+  }
+
+  void _updatePulse() {
+    if (!mounted) return;
+    if (_reduceMotion) {
+      _controller.stop();
+      _controller.value = 1;
+      return;
+    }
+    final onScreen = _onScreen();
+    if (onScreen && !_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    } else if (!onScreen && _controller.isAnimating) {
+      _controller.stop();
+    }
   }
 
   @override
   void dispose() {
+    _position?.removeListener(_updatePulse);
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        final value = _controller.value;
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.shield_outlined,
-              size: 14,
-              color: Colors.greenAccent.withValues(alpha: 0.5 + (0.5 * value)),
-              shadows: [
-                Shadow(
-                  color: Colors.greenAccent.withValues(alpha: 0.8 * value),
-                  blurRadius: 10 * value,
-                ),
-              ],
-            ),
-            const SizedBox(width: 6),
-            Text(
-              '256-Bit SSL Encryption • Secured by Cloudflare',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: Colors.greenAccent.withValues(
-                  alpha: 0.7 + (0.3 * value),
-                ),
+    // RepaintBoundary: each pulse repaints only this line, not the whole page.
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          final value = _controller.value;
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.shield_outlined,
+                size: 14,
+                color: Colors.greenAccent.withValues(alpha: 0.5 + (0.5 * value)),
                 shadows: [
                   Shadow(
-                    color: Colors.greenAccent.withValues(alpha: 0.6 * value),
-                    blurRadius: 8 * value,
+                    color: Colors.greenAccent.withValues(alpha: 0.8 * value),
+                    blurRadius: 10 * value,
                   ),
                 ],
               ),
-            ),
-          ],
-        );
-      },
+              const SizedBox(width: 6),
+              Text(
+                '256-Bit SSL Encryption • Secured by Cloudflare',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.greenAccent.withValues(
+                    alpha: 0.7 + (0.3 * value),
+                  ),
+                  shadows: [
+                    Shadow(
+                      color: Colors.greenAccent.withValues(alpha: 0.6 * value),
+                      blurRadius: 8 * value,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
