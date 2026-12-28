@@ -1,6 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+/* Self-hosted Inter and Outfit (variable latin subset, SIL OFL) — no external font request. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/studios/animation/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/studios/animation/fonts/outfit-latin.woff2') format('woff2');
+}
 
 :root {
+  color-scheme: dark;
   --primary-gold: #C9A227;
   --secondary-amber: #B38E1F;
   --gold-glow: rgba(201, 162, 39, 0.35);
@@ -57,26 +72,29 @@ nav {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.7rem;
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: #FFF;
   text-decoration: none;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-icon {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
+  flex-shrink: 0;
   filter: drop-shadow(0 2px 8px rgba(201, 162, 39, 0.3));
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.6rem;
 }
 
 .nav-links a {
@@ -84,6 +102,7 @@ nav {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 
@@ -92,13 +111,72 @@ nav {
 }
 
 .nav-btn {
-  padding: 0.6rem 1.25rem !important;
+  padding: 0.55rem 1.15rem !important;
   background: rgba(201, 162, 39, 0.12) !important;
   color: var(--primary-gold) !important;
   border: 1px solid rgba(201, 162, 39, 0.35) !important;
   border-radius: 50px;
   font-weight: 600 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.25s ease !important;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--primary-gold);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-toggle:hover,
+.nav-open .nav-toggle {
+  background: rgba(201, 162, 39, 0.22);
+  border-color: var(--primary-gold);
+}
+
+.nav-drawer {
+  position: sticky;
+  top: 66px;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 15, 25, 0.97);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0.5rem 6% 0.9rem;
+}
+
+.nav-drawer[hidden] {
+  display: none !important;
+}
+
+.nav-drawer a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: color 0.2s ease;
+}
+
+.nav-drawer a:last-child {
+  border-bottom: none;
+}
+
+.nav-drawer a:hover,
+.nav-drawer a:focus-visible {
+  color: var(--primary-gold);
 }
 
 .nav-btn:hover {
@@ -735,7 +813,8 @@ footer {
 
 .footer-links {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
 }
 
 .footer-links a {
@@ -769,9 +848,50 @@ footer {
   }
 }
 
-@media (max-width: 650px) {
-  .nav-links a:not(.nav-btn) {
+/* The full row of links needs about 1100px, so smaller screens get the menu
+   button that nav.js adds. Without JavaScript the links simply wrap. */
+@media (max-width: 1100px) {
+  nav:not(.nav-enhanced), nav:not(.nav-enhanced) .nav-links {
+    flex-wrap: wrap;
+  }
+  nav.nav-enhanced .nav-links a:not(.nav-btn) {
     display: none;
+  }
+  nav.nav-enhanced .nav-toggle {
+    display: inline-flex;
+  }
+}
+
+/* The gold button is already in the menu, so phones only show the menu button. */
+.nav-drawer .nav-btn {
+  align-self: flex-start;
+  margin-top: 0.8rem;
+}
+@media (max-width: 520px) {
+  nav.nav-enhanced .nav-links .nav-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  nav {
+    padding: 0.85rem 16px;
+    gap: 0.6rem;
+  }
+  .brand {
+    font-size: 1.05rem;
+    gap: 0.5rem;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .nav-links {
+    gap: 0.55rem;
+  }
+  .nav-btn {
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.85rem !important;
   }
   .hero {
     padding-top: 3rem;
@@ -785,6 +905,19 @@ footer {
   .footer-content {
     flex-direction: column;
     text-align: center;
+  }
+  .shop-section {
+    padding: 3rem 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    font-size: 0.95rem;
+  }
+  .nav-btn {
+    padding: 0.4rem 0.7rem !important;
+    font-size: 0.8rem !important;
   }
 }
 
@@ -807,10 +940,6 @@ footer {
   background: var(--primary-gold); padding: .25rem .7rem; border-radius: 50px; margin-bottom: .75rem; }
 .soon-ribbon { background: rgba(255,255,255,.12); color: var(--text-light); }
 .game-note { font-size: .92rem; color: var(--text-muted); margin: -0.5rem 0 1.5rem; }
-@media (max-width: 760px) {
-  .shop-section { padding: 3rem 16px; }
-  .nav-links a:not(.nav-btn) { display: none; }
-}
 
 /* Shop cards: what you get, licence and example preview */
 .svc-card .shop-details { list-style: none; margin: 0 0 .9rem; padding: 0; }

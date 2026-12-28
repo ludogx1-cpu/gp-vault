@@ -15,7 +15,7 @@ Welcome to Golden Paw — a virtual Shiba Inu pet game for adults (18+), with sm
 
 🎁 THE BONUS VAULT
 • A just-for-fun game feature: move DOGE you've collected from playing into the Bonus Vault and a small bonus builds up.
-• You can't deposit your own money. Bonuses are not interest, are not guaranteed, and may change.
+• You can't add your own money to it. Bonuses are not interest, are not guaranteed, and may change.
 
 ✨ FEATURES AT A GLANCE
 • Seamless multi-platform synchronization across Android, Web, and Mobile.
@@ -25,4 +25,4 @@ Welcome to Golden Paw — a virtual Shiba Inu pet game for adults (18+), with sm
 
 Join the Golden Paw community and raise your Shiba!
 
-⚠️ Golden Paw is entertainment for players aged 18+. Rewards are small and are not a way to make money. Golden Paw does not take deposits, is not an investment and is not authorised by the FCA. The value of Dogecoin can go down as well as up. Nothing in this app is financial advice.
+⚠️ Golden Paw is entertainment for players aged 18+. Rewards are small and are not a way to make money. You never need to deposit money to play. Golden Paw is not a bank, is not an investment and is not authorised by the FCA. The value of Dogecoin can go down as well as up. Nothing in this app is financial advice.

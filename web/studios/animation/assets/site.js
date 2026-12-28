@@ -38,7 +38,7 @@ window.SITE_CONFIG = {
     },
 
     // Shown on the Contact page. Use a dedicated address, not your personal one.
-    contactEmail: 'goldenpaw.dogeadmin@gmail.com'
+    contactEmail: 'support@goldenpaw.dog'
 };
 
 (function () {
@@ -131,6 +131,11 @@ window.SITE_CONFIG = {
             box.appendChild(ins);
             try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* blocked */ }
         });
+
+        // Dark-and-gold cookie banner, shared with the rest of goldenpaw.dog
+        var banner = document.createElement('script');
+        banner.src = '/cookie-banner.js';
+        document.head.appendChild(banner);
 
         // Tip-jar links
         document.querySelectorAll('[data-support]').forEach(function (el) {

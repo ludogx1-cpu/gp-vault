@@ -25,7 +25,7 @@ class _SuggestionBoxPageState extends State<SuggestionBoxPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            "Please sign in to send a suggestion, or email goldenpaw.dogeadmin@gmail.com.",
+            "Please sign in to send a suggestion, or email support@goldenpaw.dog.",
           ),
           backgroundColor: Colors.red,
         ),
@@ -59,7 +59,7 @@ class _SuggestionBoxPageState extends State<SuggestionBoxPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text(
-            "Sorry, your suggestion could not be sent. Please try again, or email goldenpaw.dogeadmin@gmail.com.",
+            "Sorry, your suggestion could not be sent. Please try again, or email support@goldenpaw.dog.",
           ),
           backgroundColor: Colors.red,
         ),
@@ -120,7 +120,7 @@ class _SuggestionBoxPageState extends State<SuggestionBoxPage> {
                     const SizedBox(height: 8),
                     Text(
                       "Have an idea to improve Golden Paw, or need help? Let us know! We read every submission. "
-                      "You can also email goldenpaw.dogeadmin@gmail.com.",
+                      "You can also email support@goldenpaw.dog.",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 15,

@@ -57,10 +57,30 @@ class _LandingPageState extends State<LandingPage> {
                   style: TextStyle(color: gpChromeText(context), fontWeight: FontWeight.bold, fontSize: 15)),
             ),
           if (isMobile)
-            IconButton(
-              onPressed: _logIn,
-              tooltip: 'Log in',
-              icon: Icon(Icons.login, color: gpChromeText(context)),
+            PopupMenuButton<String>(
+              tooltip: 'Menu',
+              icon: Icon(Icons.menu, color: gpChromeText(context)),
+              onSelected: (value) {
+                switch (value) {
+                  case 'book':
+                    _browseBookOfDog();
+                  case 'login':
+                    _logIn();
+                  case 'blog':
+                    context.go('/blog');
+                  case 'shop':
+                    launchUrl(Uri.parse('https://goldenpaw.dog/shop/'), mode: LaunchMode.externalApplication);
+                  case 'studios':
+                    launchUrl(Uri.parse('https://goldenpaw.dog/studios/'), mode: LaunchMode.externalApplication);
+                }
+              },
+              itemBuilder: (context) => const [
+                PopupMenuItem(value: 'book', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.menu_book_outlined), title: Text('The Book Of Dog'))),
+                PopupMenuItem(value: 'login', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.login), title: Text('Log in'))),
+                PopupMenuItem(value: 'blog', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.article_outlined), title: Text('Blog'))),
+                PopupMenuItem(value: 'shop', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.storefront_outlined), title: Text('Shop'))),
+                PopupMenuItem(value: 'studios', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.public), title: Text('Golden Paw Studios'))),
+              ],
             )
           else
             TextButton(
@@ -233,7 +253,7 @@ class _LandingPageState extends State<LandingPage> {
           ],
         ),
         const SizedBox(height: 14),
-        Text('Sign up in seconds with Google or email. No card, no deposits.',
+        Text('Sign up in seconds with Google or email. No card, no deposit needed.',
             textAlign: isMobile ? TextAlign.center : TextAlign.left,
             style: TextStyle(fontSize: 13, color: _soft)),
       ],
@@ -338,7 +358,7 @@ class _LandingPageState extends State<LandingPage> {
     ];
     return Column(
       children: [
-        _heading('How it works', 'Three simple steps. No deposits, nothing to pay.'),
+        _heading('How it works', 'Three simple steps. No deposit needed, nothing to pay.'),
         Wrap(
           alignment: WrapAlignment.center,
           spacing: 20,
@@ -509,7 +529,7 @@ class _LandingPageState extends State<LandingPage> {
   // 6. Trust: reviews and four simple promises.
   Widget _trust(bool isMobile) {
     const promises = [
-      (Icons.money_off, 'Free to play', 'No card, no deposits, nothing to buy.'),
+      (Icons.money_off, 'Free to play', 'No card, no deposit needed, nothing you have to buy.'),
       (Icons.verified_user_outlined, 'Private', 'We never sell your data. Cookies only if you agree.'),
       (Icons.shield_outlined, 'Safe and kind', 'Dogs only, with reporting and moderation.'),
       (Icons.flag_outlined, 'Made in the UK', 'By a small, dog-mad team who read every message.'),
@@ -609,7 +629,7 @@ class _LandingPageState extends State<LandingPage> {
   // 7. FAQ.
   Widget _faq() {
     const faqs = [
-      ('Is Golden Paw free?', 'Yes. Signing up, raising your Shiba and using The Book Of Dog are all free. There are no deposits.'),
+      ('Is Golden Paw free?', 'Yes. Signing up, raising your Shiba and using The Book Of Dog are all free. You never need to deposit anything to play.'),
       ('What are GPAWS?', 'GPAWS are our loyalty points. Golden paws appear around the app (up to 5 an hour) and you tap them to collect. They have no cash value.'),
       ('Do I need to know anything about crypto?', 'No. Golden Paw is a virtual pet game and a dog-lover community first. Some optional extras for players aged 18+ involve small Dogecoin rewards, but they are entertainment, not an investment, and you never need to deposit anything.'),
       ('Who can join?', 'Golden Paw is for adults aged 18 and over.'),
@@ -734,7 +754,7 @@ class _LandingPageState extends State<LandingPage> {
               ),
               const SizedBox(height: 12),
               Text(
-                "Golden Paw started as a fun way to raise a virtual Shiba and collect small rewards along the way. It's free to play, with no deposits and no catches.\n\nWe're a real, small team, and we read every message and review you send. If something isn't right or you have an idea, tell us on our support page or email goldenpaw.dogeadmin@gmail.com.",
+                "Golden Paw started as a fun way to raise a virtual Shiba and collect small rewards along the way. It's free to play, with no deposit needed and no catches.\n\nWe're a real, small team, and we read every message and review you send. If something isn't right or you have an idea, tell us on our support page or email support@goldenpaw.dog.",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: isMobile ? 13 : 14,
@@ -805,7 +825,7 @@ class _LandingPageState extends State<LandingPage> {
                       Uri.parse('https://x.com/ludogx101'),
                       mode: LaunchMode.externalApplication,
                     ),
-                    icon: const Icon(Icons.close, size: 16),
+                    icon: const Text('𝕏', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                     label: const Text("X (@ludogx101)"),
                   ),
                   OutlinedButton.icon(

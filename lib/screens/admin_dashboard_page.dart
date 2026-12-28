@@ -2,6 +2,7 @@ import '../api_constants.dart';
 import '../widgets/app_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'admin/admin_alerts_tab.dart';
 import 'admin/admin_ptc_tab.dart';
 import 'admin/admin_affiliate_tab.dart';
 import 'admin/admin_notice_tab.dart';
@@ -26,7 +27,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage>
   @override
   void initState() {
     super.initState();
-    _adminTabController = TabController(length: 8, vsync: this);
+    _adminTabController = TabController(length: 9, vsync: this);
   }
 
   @override
@@ -70,6 +71,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage>
           indicatorColor: kGold,
           isScrollable: true,
           tabs: const [
+            Tab(icon: Icon(Icons.notifications_active), text: "Alerts"),
             Tab(icon: Icon(Icons.ads_click), text: "Manage PTC Ads"),
             Tab(icon: Icon(Icons.handshake), text: "Affiliate Links"),
             Tab(icon: Icon(Icons.campaign), text: "Update Board"),
@@ -84,6 +86,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage>
       body: TabBarView(
         controller: _adminTabController,
         children: const [
+          AdminAlertsTab(),
           AdminPtcTab(),
           AdminAffiliateTab(),
           AdminNoticeTab(),

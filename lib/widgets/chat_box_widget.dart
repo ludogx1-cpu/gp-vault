@@ -194,7 +194,7 @@ class _ChatBoxWidgetState extends State<ChatBoxWidget> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            "Report could not be sent. Please email goldenpaw.dogeadmin@gmail.com.",
+            "Report could not be sent. Please email support@goldenpaw.dog.",
           ),
         ),
       );

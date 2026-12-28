@@ -1,6 +1,7 @@
 const express = require('express');
+const rateLimit = require('express-rate-limit');
 const { admin, verifyFirebaseToken, isAdmin: checkIsAdmin } = require('../services/firebaseService');
-const { verifyCaptchaToken } = require('../utils/helpers');
+const { verifyCaptchaToken, normalizeHttpUrl } = require('../utils/helpers');
 const { calculateShopBonusPercent } = require('../utils/petMechanics');
 const { logTransaction } = require('../services/ledgerService');
 const { logRewardEvent } = require('../utils/rewardAudit');
@@ -8,7 +9,13 @@ const { syncUserBalances } = require('../utils/dataConnectSync');
 
 const router = express.Router();
 
-router.post('/buy-ptc', verifyFirebaseToken, async (req, res) => {
+const ptcLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 20,
+  message: { success: false, error: 'Too many PTC requests, please try again shortly.' },
+});
+
+router.post('/buy-ptc', ptcLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) {
       return res.status(401).json({ success: false, error: 'Authentication required for PTC purchase' });
@@ -17,6 +24,11 @@ router.post('/buy-ptc', verifyFirebaseToken, async (req, res) => {
     const { target_url, tier, clicks, title } = req.body;
     if (!target_url || !tier || !clicks) {
       return res.status(400).json({ success: false, error: 'Missing required PTC fields' });
+    }
+
+    const safeTargetUrl = normalizeHttpUrl(target_url);
+    if (!safeTargetUrl) {
+      return res.status(400).json({ success: false, error: 'Target URL must be a valid http or https link' });
     }
 
     const { getPtcConfig } = require('../utils/helpers');
@@ -48,8 +60,8 @@ router.post('/buy-ptc', verifyFirebaseToken, async (req, res) => {
       logTransaction(transaction, req.user.uid, -cost, 'create_ad', { ad_tier: tier, clicks });
 
       transaction.set(newAdRef, {
-        target_url: target_url,
-        title: title || "Sponsored Website",
+        target_url: safeTargetUrl,
+        title: typeof title === 'string' && title.trim() ? title.trim().slice(0, 120) : "Sponsored Website",
         tier: tier,
         duration: ptcConfig.duration,
         reward: ptcConfig.reward,
@@ -66,7 +78,7 @@ router.post('/buy-ptc', verifyFirebaseToken, async (req, res) => {
       syncUserBalances(req.user.uid, txResult.data, txResult.updates).catch(console.error);
     }
 
-    console.log('Buy PTC request successful:', { user: req.user.uid, target_url, tier, clicks, cost });
+    console.log('Buy PTC request successful:', { user: req.user.uid, target_url: safeTargetUrl, tier, clicks, cost });
     res.json({ success: true, message: 'PTC ad added to the pool successfully' });
   } catch (error) {
     console.error('buy-ptc error:', error.message || error);
@@ -74,7 +86,7 @@ router.post('/buy-ptc', verifyFirebaseToken, async (req, res) => {
   }
 });
 
-router.post('/claim-ptc', verifyFirebaseToken, async (req, res) => {
+router.post('/claim-ptc', ptcLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) {
       return res.status(401).json({ success: false, error: 'Authentication required for PTC claim' });

@@ -60,7 +60,7 @@ class BookOfDogRulesPage extends StatelessWidget {
                 'If three different people report something, it is hidden straight away until we have looked at it.\n\n'
                 'You can also choose "Hide posts from…" to stop seeing someone. They are not told.\n\n'
                 'We remove anything that breaks these rules, and accounts that break them can be stopped from posting. '
-                'To ask about a decision or report something urgent, email goldenpaw.dogeadmin@gmail.com.',
+                'To ask about a decision or report something urgent, email support@goldenpaw.dog.',
                 style: TextStyle(fontSize: 15, height: 1.4),
               ),
               const SizedBox(height: 16),

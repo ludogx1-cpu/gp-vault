@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to your Ad Balance | Golden Paw</title>
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="origin">
+    <link rel="icon" type="image/png" href="/favicon.png?v=5">
+    <link rel="stylesheet" href="/studios/styles.css">
+    <style>
+        main { max-width: 520px; margin: 0 auto; padding: 4rem 16px; text-align: center; }
+        main p { color: var(--text-light); margin: 1rem 0 1.5rem; line-height: 1.6; }
+        main .small { color: var(--text-muted); font-size: .9rem; }
+    </style>
+  <script src="/cookie-banner.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Ad Balance deposit</h1>
+        <p id="message">Taking you to FaucetPay to pay securely&hellip;</p>
+        <form id="pay" method="post" action="https://faucetpay.io/merchant/webscr" hidden>
+            <input type="hidden" name="merchant_username" value="ludogx1">
+            <input type="hidden" name="item_description" value="Golden Paw Ad Balance">
+            <input type="hidden" name="amount1">
+            <input type="hidden" name="currency1" value="USDT">
+            <input type="hidden" name="currency2" value="USDT">
+            <input type="hidden" name="custom">
+            <input type="hidden" name="callback_url" value="https://golden-paw-vault.onrender.com/ipn">
+            <input type="hidden" name="success_url" value="https://goldenpaw.dog/ads">
+            <input type="hidden" name="cancel_url" value="https://goldenpaw.dog/ads">
+            <button type="submit" class="btn btn-primary" id="go">Continue to FaucetPay</button>
+        </form>
+        <p class="small">Ad Credit can be spent on Golden Paw adverts and pet shop items. It can't be withdrawn. Need help? Email support@goldenpaw.dog.</p>
+        <noscript><p>Please turn on JavaScript to pay, or go back to Golden Paw.</p></noscript>
+    </main>
+    <script>
+        (function () {
+            var details = new URLSearchParams(location.hash.slice(1));
+            var amount = details.get('amount') || '';
+            var uid = details.get('uid') || '';
+            var form = document.getElementById('pay');
+            var message = document.getElementById('message');
+            if (!/^\d{1,6}(\.\d{1,8})?$/.test(amount) || !(Number(amount) > 0) || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) {
+                message.textContent = 'This payment link is not complete. Please go back to the Ads page in Golden Paw and press Deposit USDT again.';
+                return;
+            }
+            form.elements.amount1.value = amount;
+            form.elements.custom.value = uid;
+            document.getElementById('go').textContent = 'Pay ' + amount + ' USDT with FaucetPay';
+            form.hidden = false;
+            form.submit();
+        })();
+    </script>
+</body>
+</html>

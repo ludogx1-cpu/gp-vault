@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
@@ -25,12 +26,17 @@ void main() async {
     registerFirebaseMessagingWeb();
   }
 
+  await themeProvider.loadSavedTheme();
   await FirebaseService.initialize();
   await AdMobService.initialize();
   await ReferralService.init();
   await NotificationService().init();
   PresenceService().initialize();
   ShowcaseView.register();
+
+  if (kIsWeb) {
+    SemanticsBinding.instance.ensureSemantics();
+  }
 
   runApp(
     MultiProvider(
