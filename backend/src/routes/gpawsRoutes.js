@@ -6,8 +6,8 @@
 //
 // They are loyalty points only. Google bans rewarding adverts with money or
 // crypto, so GPAWS must never turn into DOGE or USDT, be sent to another
-// player, or buy anything that pays or boosts DOGE. They buy the cosmetic
-// balls in petInventoryService (GPAWS_BALL_PRICES), which pay no DOGE.
+// player, or buy anything that pays or boosts DOGE (the current balls, collars
+// and tricks all do). There is nothing to spend them on yet.
 //
 // The server decides when a paw may appear and checks every collection:
 //   - at most MAX_PER_HOUR paws are handed out in any rolling hour

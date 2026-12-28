@@ -984,7 +984,6 @@ class _ShibaPetWidgetState extends State<ShibaPetWidget>
                 price,
                 (currency) => _buyBall(color, currency),
               ),
-              onBuyGpawsBall: _showGpawsBallDialog,
               onPerformTrick: (name) => _performTrick(name),
               onBuyTrick: (name, price) => _showPurchaseDialog(
                 name,
@@ -1080,36 +1079,6 @@ class _ShibaPetWidgetState extends State<ShibaPetWidget>
             child: Text(
               "${dogePrice.toStringAsFixed(2)} DOGE",
               style: const TextStyle(color: Colors.white),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showGpawsBallDialog(String color, int gpaws) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(
-          "Buy ${color[0].toUpperCase()}${color.substring(1)} Ball",
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-        content: const Text("This ball is just for fun: it doesn't earn DOGE."),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: kGold),
-            onPressed: () {
-              Navigator.pop(context);
-              _buyBall(color, 'gpaws');
-            },
-            child: Text(
-              "$gpaws GPAWS",
-              style: const TextStyle(color: Colors.black),
             ),
           ),
         ],

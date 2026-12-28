@@ -44,12 +44,6 @@ class FetchBallWidget extends StatelessWidget {
         return Colors.indigo;
       case 'violet':
         return Colors.purple;
-      case 'gold':
-        return kGold;
-      case 'pink':
-        return Colors.pinkAccent;
-      case 'mint':
-        return Colors.tealAccent;
       default:
         return Colors.white;
     }

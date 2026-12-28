@@ -5,10 +5,6 @@ jest.mock('../src/services/firebaseService', () => ({
     next();
   },
 }));
-jest.mock('../src/utils/dataConnectSync', () => ({
-  syncUserBalances: jest.fn().mockResolvedValue(),
-  syncPetStats: jest.fn().mockResolvedValue(),
-}));
 jest.mock('axios', () => ({ get: jest.fn() }));
 
 const crypto = require('crypto');
@@ -19,7 +15,6 @@ const { memoryFirestore, FieldValue } = require('./helpers/memoryFirestore');
 const { admin } = require('../src/services/firebaseService');
 const { resetKeyCache, REWARDED_AD_UNIT } = require('../src/services/admobRewardService');
 const gpawsRoutes = require('../src/routes/gpawsRoutes');
-const { petBuyBall, petFetch, GPAWS_BALL_PRICES } = require('../src/services/petInventoryService');
 
 const app = express();
 app.use('/gpaws', gpawsRoutes);
@@ -115,38 +110,5 @@ describe('rewarded adverts', () => {
     expect((await status()).body.remaining).toBe(0);
     now += 24 * 60 * 60 * 1000;
     expect((await status()).body.remaining).toBe(5);
-  });
-});
-
-describe('GPAWS balls', () => {
-  const buy = body => petBuyBall({ user: { uid: 'luna' }, body });
-
-  test('are bought with GPAWS only', async () => {
-    db.rows.set('users/luna', { gpaws: 30, doge_balance: 500, ads_balance: 500 });
-    await buy({ color: 'gold', currency: 'gpaws' });
-    expect(player()).toMatchObject({ gpaws: 5, doge_balance: 500, ads_balance: 500 });
-    expect(db.rows.get('users/luna/pet/status')).toMatchObject({ pet_owned_balls: ['white', 'gold'], pet_equipped_ball: 'gold' });
-    await expect(buy({ color: 'gold', currency: 'gpaws' })).rejects.toThrow('already own');
-    await expect(buy({ color: 'pink', currency: 'gpaws' })).rejects.toThrow('You need 50 GPAWS');
-    await expect(buy({ color: 'pink', currency: 'doge' })).rejects.toThrow('Invalid currency');
-    await expect(buy({ color: 'pink', currency: 'usdt' })).rejects.toThrow('Invalid currency');
-  });
-
-  test('GPAWS cannot buy a ball that pays DOGE', async () => {
-    db.rows.set('users/luna', { gpaws: 100000 });
-    for (const color of ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet']) {
-      await expect(buy({ color, currency: 'gpaws' })).rejects.toThrow('Invalid currency');
-    }
-    await expect(buy({ color: 'constructor', currency: 'gpaws' })).rejects.toThrow('Invalid ball color');
-  });
-
-  test('never pay DOGE when playing fetch', async () => {
-    for (const color of Object.keys(GPAWS_BALL_PRICES)) {
-      db.rows.set('users/luna', { doge_balance: 1 });
-      db.rows.set('users/luna/pet/status', { pet_equipped_ball: color, pet_energy: 100, pet_xp: 0 });
-      await petFetch({ user: { uid: 'luna' } });
-      expect(player().doge_balance).toBe(1);
-      expect(db.rows.get('users/luna/pet/status').pet_xp).toBe(1);
-    }
   });
 });
