@@ -74,6 +74,15 @@ const CONSUMABLE_PRICES_DOGE = {
   'basic_kibble': 0.08
 };
 
+// Cosmetic balls bought with GPAWS (loyalty points). GPAWS can be earned by
+// watching adverts, and Google bans rewarding adverts with crypto, so these
+// must never pay DOGE. Keep them out of the DOGE rewards in petFetch.
+const GPAWS_BALL_PRICES = {
+  'gold': 25,
+  'pink': 50,
+  'mint': 100
+};
+
 function splitUpdates(updates) {
   const petUpdates = {};
   const userUpdates = {};
@@ -116,7 +125,8 @@ module.exports = {
   petUseConsumable,
   petBuyBall,
   petEquipBall,
-  petFetch
+  petFetch,
+  GPAWS_BALL_PRICES
 };
 
 async function petRename(req) {
@@ -565,7 +575,10 @@ async function petBuyBall(req) {
       'red': 0.25, 'orange': 0.75, 'yellow': 1.25,
       'green': 1.75, 'blue': 2.25, 'indigo': 2.75, 'violet': 3.25
     };
-    if (!prices[color]) throw new Error('Invalid ball color');
+    const gpawsPrice = Object.hasOwn(GPAWS_BALL_PRICES, color) ? GPAWS_BALL_PRICES[color] : null;
+    if (!Object.hasOwn(prices, color) && gpawsPrice === null) throw new Error('Invalid ball color');
+    // GPAWS buy only the GPAWS balls, and those can't be bought with anything else.
+    if ((currency === 'gpaws') !== (gpawsPrice !== null)) throw new Error('Invalid currency');
 
     const usdtPrice = prices[color];
     const dogePrice = usdtPrice * 8.0;
@@ -595,6 +608,10 @@ async function petBuyBall(req) {
         const balance = Number(data.ads_balance || 0);
         if (balance < usdtPrice) throw new Error('Insufficient USDT (Ad Credit) balance');
         updates.ads_balance = balance - usdtPrice;
+      } else if (currency === 'gpaws') {
+        const balance = Number(data.gpaws || 0);
+        if (balance < gpawsPrice) throw new Error(`You need ${gpawsPrice} GPAWS for this ball. You have ${balance}.`);
+        updates.gpaws = balance - gpawsPrice;
       } else {
         throw new Error('Invalid currency');
       }
@@ -683,7 +700,9 @@ async function petFetch(req) {
 
       const xpRewards = {
         'white': 1, 'red': 1, 'orange': 2, 'yellow': 3,
-        'green': 4, 'blue': 5, 'indigo': 6, 'violet': 7
+        'green': 4, 'blue': 5, 'indigo': 6, 'violet': 7,
+        // GPAWS balls play just like the white one: no DOGE.
+        'gold': 1, 'pink': 1, 'mint': 1
       };
 
       const dogeReward = rewards[ballColor] || 0;

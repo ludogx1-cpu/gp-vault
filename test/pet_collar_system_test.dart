@@ -132,6 +132,7 @@ void main() {
               onBuyConsumable: (_, _) {},
               onEquipBall: (_) {},
               onBuyBall: (_, _) {},
+              onBuyGpawsBall: (_, _) {},
               onPerformTrick: (_) {},
               onBuyTrick: (_, _) {},
             ),

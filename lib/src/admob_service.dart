@@ -11,7 +11,16 @@ class AdMobService {
   // Google's official test ad unit ID for development (prevents policy violations during testing)
   static const String testNativeAdUnitId = 'ca-app-pub-3940256099942544/2247696110';
 
+  // "Golden Paw Rewarded": 5 GPAWS, confirmed by Google calling our server.
+  static const String rewardedAdUnitId = 'ca-app-pub-2047805482197197/8664230015';
+  static const String testRewardedAdUnitId = 'ca-app-pub-3940256099942544/5224354917';
+
   static bool get isSupported => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+
+  /// The rewarded ad unit is for Android only.
+  static bool get supportsRewarded => !kIsWeb && Platform.isAndroid;
+
+  static String get activeRewardedAdUnitId => kDebugMode ? testRewardedAdUnitId : rewardedAdUnitId;
 
   /// True once the user's ad consent has been gathered (or isn't required
   /// where they live) and the Mobile Ads SDK has started. Ads must not be

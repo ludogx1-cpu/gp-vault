@@ -33,6 +33,7 @@ class PetTabsCallbacks {
   final void Function(String id, double price) onBuyConsumable;
   final void Function(String color) onEquipBall;
   final void Function(String color, double price) onBuyBall;
+  final void Function(String color, int gpaws) onBuyGpawsBall;
   final void Function(String name) onPerformTrick;
   final void Function(String name, double price) onBuyTrick;
 
@@ -43,6 +44,7 @@ class PetTabsCallbacks {
     required this.onBuyConsumable,
     required this.onEquipBall,
     required this.onBuyBall,
+    required this.onBuyGpawsBall,
     required this.onPerformTrick,
     required this.onBuyTrick,
   });
@@ -324,6 +326,11 @@ class PetTabsWidget extends StatelessWidget {
         _buildBallItem('blue', 'Blue Ball', 2.25, '0.0005 DOGE | 5 XP'),
         _buildBallItem('indigo', 'Indigo Ball', 2.75, '0.0006 DOGE | 6 XP'),
         _buildBallItem('violet', 'Violet Ball', 3.25, '0.0007 DOGE | 7 XP'),
+        // Bought with GPAWS. Just for looks: these never pay DOGE. Prices
+        // match GPAWS_BALL_PRICES in the backend, which has the final say.
+        _buildBallItem('gold', 'Golden Ball', 0.0, 'Just for fun | 1 XP', gpaws: 25),
+        _buildBallItem('pink', 'Pink Ball', 0.0, 'Just for fun | 1 XP', gpaws: 50),
+        _buildBallItem('mint', 'Mint Ball', 0.0, 'Just for fun | 1 XP', gpaws: 100),
       ],
     );
   }
@@ -332,8 +339,9 @@ class PetTabsWidget extends StatelessWidget {
     String color,
     String name,
     double price,
-    String bonus,
-  ) {
+    String bonus, {
+    int? gpaws,
+  }) {
     final isOwned = data.ownedBalls.contains(color);
     final isEquipped = data.equippedBall == color;
 
@@ -360,6 +368,15 @@ class PetTabsWidget extends StatelessWidget {
       case 'violet':
         ballColor = Colors.purple;
         break;
+      case 'gold':
+        ballColor = kGold;
+        break;
+      case 'pink':
+        ballColor = Colors.pinkAccent;
+        break;
+      case 'mint':
+        ballColor = Colors.tealAccent;
+        break;
     }
 
     return ListTile(
@@ -383,7 +400,9 @@ class PetTabsWidget extends StatelessWidget {
               style: const TextStyle(fontSize: 10, color: Colors.green),
             )
           : Text(
-              '\$${price.toStringAsFixed(2)} USDT | ${(price * 8.0).toStringAsFixed(0)} DOGE\n$bonus',
+              gpaws != null
+                  ? '$gpaws GPAWS\n$bonus'
+                  : '\$${price.toStringAsFixed(2)} USDT | ${(price * 8.0).toStringAsFixed(0)} DOGE\n$bonus',
               style: const TextStyle(fontSize: 10, color: kGold),
             ),
       trailing: isOwned
@@ -401,7 +420,9 @@ class PetTabsWidget extends StatelessWidget {
               ),
             )
           : ElevatedButton(
-              onPressed: () => callbacks.onBuyBall(color, price),
+              onPressed: () => gpaws != null
+                  ? callbacks.onBuyGpawsBall(color, gpaws)
+                  : callbacks.onBuyBall(color, price),
               style: ElevatedButton.styleFrom(
                 backgroundColor: kGold,
                 padding: const EdgeInsets.symmetric(horizontal: 8),

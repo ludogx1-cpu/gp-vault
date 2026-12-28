@@ -298,7 +298,7 @@ class GpawsBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       message: 'GPAWS are Golden Paw loyalty points. Golden paws peek out around the app '
-          '(up to 5 an hour): tap them to collect. They have no cash value.',
+          '(up to 5 an hour): tap them to collect. Spend them on fun balls for your Shiba. They have no cash value.',
       triggerMode: TooltipTriggerMode.tap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

@@ -630,7 +630,7 @@ class _LandingPageState extends State<LandingPage> {
   Widget _faq() {
     const faqs = [
       ('Is Golden Paw free?', 'Yes. Signing up, raising your Shiba and using The Book Of Dog are all free. You never need to deposit anything to play.'),
-      ('What are GPAWS?', 'GPAWS are our loyalty points. Golden paws appear around the app (up to 5 an hour) and you tap them to collect. They have no cash value.'),
+      ('What are GPAWS?', 'GPAWS are our loyalty points. Golden paws appear around the app (up to 5 an hour) and you tap them to collect. You can spend them on fun balls for your Shiba. They have no cash value.'),
       ('Do I need to know anything about crypto?', 'No. Golden Paw is a virtual pet game and a dog-lover community first. Some optional extras for players aged 18+ involve small Dogecoin rewards, but they are entertainment, not an investment, and you never need to deposit anything.'),
       ('Who can join?', 'Golden Paw is for adults aged 18 and over.'),
       ('Is my data safe?', 'We only collect what we need to run your account, we never sell your data, and we only use analytics or advertising cookies if you agree. You can ask us to delete your data at any time.'),
