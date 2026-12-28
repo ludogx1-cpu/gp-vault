@@ -4,8 +4,10 @@ jest.mock('../src/services/priceService', () => ({
 jest.mock('../src/services/offerwallCronService', () => ({
   releasePendingOffers: jest.fn(), startOfferwallCronService: jest.fn(),
 }));
+jest.mock('../src/services/adDepositService', () => ({ processAdDeposit: jest.fn() }));
 const request = require('supertest');
 const { app } = require('../server');
+const { processAdDeposit } = require('../src/services/adDepositService');
 const { releasePendingOffers } = require('../src/services/offerwallCronService');
 
 describe('Backend route smoke tests', () => {
@@ -50,5 +52,46 @@ describe('Backend route smoke tests', () => {
 
     expect(response.status).toBe(401);
     expect(response.body.success).toBe(false);
+  });
+
+  it('sets helmet security headers on responses', async () => {
+    const response = await request(app).get('/ping');
+    expect(response.headers['x-content-type-options']).toBe('nosniff');
+    expect(response.headers['x-frame-options']).toBeDefined();
+  });
+
+  it('rejects cron requests with wrong secret', async () => {
+    const previousSecret = process.env.CRON_SECRET;
+    process.env.CRON_SECRET = 'correct-secret';
+    try {
+      const response = await request(app)
+        .get('/cron/trigger-offerwall-release')
+        .set('x-cron-secret', 'wrong-secret');
+      expect(response.status).toBe(401);
+    } finally {
+      if (previousSecret === undefined) delete process.env.CRON_SECRET;
+      else process.env.CRON_SECRET = previousSecret;
+    }
+  });
+
+  it('credits a FaucetPay payment sent as a form post to /ipn', async () => {
+    processAdDeposit.mockResolvedValueOnce({ status: 'credited' });
+    const response = await request(app).post('/ipn').type('form').send({ token: 'abc123abc123', amount1: '5' });
+    expect(response.status).toBe(200);
+    expect(processAdDeposit).toHaveBeenCalledWith(expect.objectContaining({ token: 'abc123abc123' }));
+  });
+
+  it('returns an error for a fake /ipn call', async () => {
+    processAdDeposit.mockRejectedValueOnce(Object.assign(new Error('Payment not verified'), { statusCode: 400 }));
+    const response = await request(app).post('/ipn').type('form').send({ token: 'fakefakefake' });
+    expect(response.status).toBe(400);
+    expect(response.body.success).toBe(false);
+  });
+
+  it('asks FaucetPay to retry when crediting fails', async () => {
+    processAdDeposit.mockRejectedValueOnce(new Error('database down'));
+    const response = await request(app).post('/ipn').type('form').send({ token: 'abc123abc123' });
+    expect(response.status).toBe(500);
+    expect(JSON.stringify(response.body)).not.toContain('database down');
   });
 });

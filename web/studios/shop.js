@@ -24,7 +24,7 @@
  * Products you can buy now are listed first.
  */
 window.GP_SHOP = {
-  contactEmail: 'goldenpaw.dogeadmin@gmail.com',
+  contactEmail: 'support@goldenpaw.dog',
 
   products: [
     {

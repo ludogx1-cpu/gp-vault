@@ -2,6 +2,20 @@ const { admin } = require('./firebaseService');
 const { faucetPaySend } = require('./faucetPayService');
 const { formatAmount } = require('../utils/helpers');
 const { syncUserBalances } = require('../utils/dataConnectSync');
+const { raiseOwnerAlert } = require('./ownerAlertService');
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Most DOGE one player can withdraw in any 24 hours. The figure is set only in
+// the server's environment because this repository is public.
+function dailyLimit() {
+  const configured = process.env.WITHDRAWAL_DAILY_LIMIT_DOGE;
+  if (!configured) return Infinity;
+  const limit = parseFloat(configured);
+  if (limit > 0) return limit;
+  console.error('WITHDRAWAL_DAILY_LIMIT_DOGE is not a number, so no withdrawal limit is active');
+  return Infinity;
+}
 
 // This service is exclusively for Vault withdrawals. Bank/offerwall payments
 // remain disabled in faucetService.bankWithdraw.
@@ -15,6 +29,8 @@ async function withdraw(user, address, amount) {
   const db = admin.firestore();
   const userRef = db.collection('users').doc(user.uid);
   const requestRef = db.collection('withdrawal_requests').doc();
+  const limit = dailyLimit();
+  const now = Date.now();
   const txResult = await db.runTransaction(async transaction => {
     const snapshot = await transaction.get(userRef);
     if (!snapshot.exists) throw new Error('User profile not found');
@@ -24,10 +40,14 @@ async function withdraw(user, address, amount) {
       throw new Error('Please wait a minute between withdrawals.');
     }
     if (Number(data.doge_balance || 0) < sendAmount) throw new Error('Insufficient balance for this withdrawal.');
+    const recent = (data.recent_withdrawals || []).filter(entry => now - entry.at < DAY_MS);
+    const dayTotal = Number(formatAmount(recent.reduce((sum, entry) => sum + entry.amount, sendAmount)));
+    if (dayTotal > limit) return { overLimit: true, dayTotal };
     const updates = {
       doge_balance: Number(data.doge_balance || 0) - sendAmount,
       last_withdrawal: admin.firestore.Timestamp.now(),
       pending_withdrawal: requestRef.id,
+      recent_withdrawals: [...recent, { id: requestRef.id, amount: sendAmount, at: now }],
     };
     transaction.update(userRef, updates);
     transaction.set(requestRef, {
@@ -36,6 +56,18 @@ async function withdraw(user, address, amount) {
     });
     return { data, updates };
   });
+  if (txResult.overLimit) {
+    const day = new Date(now).toISOString().slice(0, 10);
+    await raiseOwnerAlert(`withdrawal_limit_${user.uid}_${day}`, {
+      type: 'withdrawal_over_limit',
+      title: 'Withdrawal stopped',
+      body: `A player tried to withdraw ${formatAmount(sendAmount)} DOGE, which is over your daily limit.`,
+      message: `${user.email || user.uid} tried to withdraw ${formatAmount(sendAmount)} DOGE, which would make ` +
+        `${formatAmount(txResult.dayTotal)} DOGE in 24 hours. Nothing was sent and their balance has not changed.`,
+      uid: user.uid, email: user.email || '', address: address.trim(), amount: sendAmount,
+    });
+    throw new Error('This withdrawal cannot be sent automatically. Your DOGE is still in your Vault. Please email support@goldenpaw.dog for help.');
+  }
   await syncUserBalances(user.uid, txResult.data, txResult.updates);
   let response;
   try {
@@ -81,8 +113,10 @@ async function settleWithdrawal(id, outcome, response = null) {
     const data = user.data();
     const updates = {};
     if (data.pending_withdrawal === id) updates.pending_withdrawal = admin.firestore.FieldValue.delete();
-    if (outcome === 'refunded') updates.doge_balance = Number(data.doge_balance || 0) + request.amount;
-    else {
+    if (outcome === 'refunded') {
+      updates.doge_balance = Number(data.doge_balance || 0) + request.amount;
+      updates.recent_withdrawals = (data.recent_withdrawals || []).filter(entry => entry.id !== id);
+    } else {
       updates.total_withdrawn = admin.firestore.FieldValue.increment(request.amount);
       transaction.set(db.collection('withdrawals').doc(id), {
         uid: request.uid, email: request.email, amount: request.amount, address: request.address,

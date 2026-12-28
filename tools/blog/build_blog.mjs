@@ -16,6 +16,7 @@ import path from 'node:path';
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { Marked } from 'marked';
+import { RETIRED_POST_IDS, cleanPostContent } from './post_rules.mjs';
 
 // Posts written before this date get a short note that Golden Paw has changed since.
 const OLD_POST_CUTOFF = new Date('2026-11-01T00:00:00Z');
@@ -62,7 +63,7 @@ const marked = new Marked({
   },
 });
 
-const plain = (md) => String(md || '')
+const plain = (md) => cleanPostContent(md)
   .replace(/```[\s\S]*?```/g, ' ')
   .replace(/<[^>]*>/g, ' ')
   .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
@@ -87,7 +88,7 @@ function shell({ title, description, canonical, body, ogType = 'website', jsonld
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
     <link rel="canonical" href="${esc(canonical)}">
-    <link rel="icon" type="image/png" href="/favicon.png?v=4">
+    <link rel="icon" type="image/png" href="/favicon.png?v=5">
     <meta property="og:type" content="${ogType}">
     <meta property="og:site_name" content="Golden Paw">
     <meta property="og:title" content="${esc(title)}">
@@ -99,6 +100,8 @@ function shell({ title, description, canonical, body, ogType = 'website', jsonld
     <meta name="twitter:description" content="${esc(description)}">
     <meta name="twitter:image" content="${SITE}/og-image.png">
     <link rel="stylesheet" href="/studios/styles.css">
+    <script src="/studios/nav.js" defer></script>
+    <script src="/cookie-banner.js" defer></script>
     <style>
       .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 6% 4rem; }
       .article-dated { background: var(--surface-2, rgba(212,160,23,.08)); border-left: 3px solid #d4a017; padding: .6rem .9rem; border-radius: 6px; font-size: .92rem; margin: 0 0 1.25rem; }
@@ -120,7 +123,7 @@ function shell({ title, description, canonical, body, ogType = 'website', jsonld
       .article-list a.title:hover { color: var(--primary-gold); }
       .article-list .date { color: var(--text-muted); font-size: .85rem; margin: .25rem 0 .5rem; }
       .article-list p { color: var(--text-light); font-size: .95rem; }
-      @media (max-width: 760px) { .article-wrap { padding: 2rem 16px 3rem; } .article-list { padding: 0 16px 3rem; } .nav-links a:not(.nav-btn) { display: none; } }
+      @media (max-width: 760px) { .article-wrap { padding: 2rem 16px 3rem; } .article-list { padding: 0 16px 3rem; } }
     </style>
     ${jsonld}
 </head>
@@ -161,6 +164,7 @@ const db = getFirestore(app);
 const snap = await db.collection('blog_posts').where('approved', '==', true).get();
 const posts = [];
 for (const doc of snap.docs) {
+  if (RETIRED_POST_IDS.has(doc.id)) continue;
   const d = doc.data();
   if (!['daily_blog', 'newsletter'].includes(d.category)) continue;
   if (d.external_url) continue; // lives on another site
@@ -197,7 +201,7 @@ for (const p of posts) {
             <div class="article-meta">${dateTxt ? `${esc(dateTxt)} · ` : ''}${p.category === 'newsletter' ? 'Newsletter' : 'Golden Paw blog'}</div>
 ${p.created && p.created < OLD_POST_CUTOFF ? `            <p class="article-dated">Written ${esc(dateTxt)}. Golden Paw has changed since then; for how it works today, see <a href="/about.html">About Golden Paw</a>.</p>
 ` : ''}            <div class="article-body">
-${marked.parse(String(p.content))}
+${marked.parse(cleanPostContent(p.content))}
             </div>
         </article>
         <div class="article-cta">

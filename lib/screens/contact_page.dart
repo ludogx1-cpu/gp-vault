@@ -94,9 +94,9 @@ class ContactPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           InkWell(
-                            onTap: () => launchUrl(Uri.parse('mailto:goldenpaw.dogeadmin@gmail.com')),
+                            onTap: () => launchUrl(Uri.parse('mailto:support@goldenpaw.dog')),
                             child: Text(
-                              "goldenpaw.dogeadmin@gmail.com",
+                              "support@goldenpaw.dog",
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,

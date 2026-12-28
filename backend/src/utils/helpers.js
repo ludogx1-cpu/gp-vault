@@ -58,18 +58,6 @@ function getPtcConfig(tier, clicks) {
   return { ...cfg, totalCost };
 }
 
-function verifyIpnSignature(payload = {}) {
-  const secret = process.env.FAUCETPAY_IPN_SECRET;
-  if (!secret) {
-    return { ok: true, mode: 'disabled' };
-  }
-  const provided = payload.security_code;
-  if (provided === secret) {
-    return { ok: true, mode: 'security_code' };
-  }
-  return { ok: false, mode: 'security_code' };
-}
-
 function parseUsdNumber(value) {
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
@@ -165,7 +153,6 @@ module.exports = {
   normalizeHttpUrl,
   getBannerCost,
   getPtcConfig,
-  verifyIpnSignature,
   parseUsdNumber,
   formatAmount,
   verifyCaptchaToken,

@@ -111,7 +111,7 @@ class UpdatesBox extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    "For support, contact: goldenpaw.dogeadmin@gmail.com",
+                    "For support, contact: support@goldenpaw.dog",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,

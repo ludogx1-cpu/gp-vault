@@ -1,11 +1,18 @@
 const express = require('express');
+const rateLimit = require('express-rate-limit');
 const { admin, verifyFirebaseToken } = require('../services/firebaseService');
-const { formatAmount } = require('../utils/helpers');
+const { formatAmount, normalizeHttpUrl } = require('../utils/helpers');
 const { syncUserBalances } = require('../utils/dataConnectSync');
 
 const router = express.Router();
 
-router.post('/swap-doge', verifyFirebaseToken, async (req, res) => {
+const bannerLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 15,
+  message: { success: false, error: 'Too many requests, please try again shortly.' },
+});
+
+router.post('/swap-doge', bannerLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) {
       return res.status(401).json({ success: false, error: 'Authentication required for swap' });
@@ -56,7 +63,7 @@ router.post('/swap-doge', verifyFirebaseToken, async (req, res) => {
   }
 });
 
-router.post('/buy-banner', verifyFirebaseToken, async (req, res) => {
+router.post('/buy-banner', bannerLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) {
       return res.status(401).json({ success: false, error: 'Authentication required for banner purchase' });
@@ -65,6 +72,12 @@ router.post('/buy-banner', verifyFirebaseToken, async (req, res) => {
     const { doc_id, image_url, target_url, pool } = req.body;
     if (!doc_id || !image_url || !target_url) {
       return res.status(400).json({ success: false, error: 'Missing required banner fields' });
+    }
+
+    const safeImageUrl = normalizeHttpUrl(image_url);
+    const safeTargetUrl = normalizeHttpUrl(target_url);
+    if (!safeImageUrl || !safeTargetUrl) {
+      return res.status(400).json({ success: false, error: 'Banner image and target URLs must be valid http or https links' });
     }
 
     const { getBannerCost } = require('../utils/helpers');
@@ -95,8 +108,8 @@ router.post('/buy-banner', verifyFirebaseToken, async (req, res) => {
 
       transaction.set(newBannerRef, {
         slot: doc_id,
-        image_url,
-        target_url,
+        image_url: safeImageUrl,
+        target_url: safeTargetUrl,
         creator_uid: req.user.uid,
         status: 'active',
         created_at: admin.firestore.FieldValue.serverTimestamp()
@@ -108,7 +121,7 @@ router.post('/buy-banner', verifyFirebaseToken, async (req, res) => {
       syncUserBalances(req.user.uid, txResult.data, txResult.updates).catch(console.error);
     }
 
-    console.log('Buy banner request successful:', { user: req.user.uid, doc_id, image_url, target_url, cost });
+    console.log('Buy banner request successful:', { user: req.user.uid, doc_id, image_url: safeImageUrl, target_url: safeTargetUrl, cost });
     res.json({ success: true, message: 'Banner campaign registered successfully' });
   } catch (error) {
     console.error('buy-banner error:', error.message || error);

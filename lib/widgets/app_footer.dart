@@ -211,7 +211,14 @@ class AppFooter extends StatelessWidget {
             runSpacing: 8,
             children: [
               IconButton(
-                icon: Icon(Icons.close, color: gpChromeText(context)),
+                icon: Text(
+                  '𝕏',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: gpChromeText(context),
+                  ),
+                ),
                 onPressed: () {
                   launchUrl(
                     Uri.parse('https://x.com/ludogx101'),
@@ -312,7 +319,7 @@ class AppFooter extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                "18+ only. Golden Paw is entertainment, not an investment. No deposits. Not authorised by the FCA. Not financial advice. Crypto values can go down as well as up.",
+                "18+ only. Golden Paw is entertainment, not an investment. No deposit needed to play. Not authorised by the FCA. Not financial advice. Crypto values can go down as well as up.",
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 11, color: gpChromeMuted(context)),
               ),

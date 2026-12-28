@@ -16,6 +16,43 @@
       "downloads/**",
       "*.exe"
     ],
+    "redirects": [
+      {
+        "source": "/articles/golden-paw-mid-month-newsletter-8qc4CyGg{,/**}",
+        "destination": "/articles/",
+        "type": 301
+      },
+      {
+        "source": "/articles/the-golden-paw-self-discipline-guide-savings-plan-ANDmjFSn{,/**}",
+        "destination": "/articles/",
+        "type": 301
+      },
+      {
+        "source": "/articles/golden-paw-monthly-newsletter-E115wTsJ{,/**}",
+        "destination": "/articles/",
+        "type": 301
+      },
+      {
+        "source": "/articles/major-update-timewall-is-officially-integrated-EMxq0fP4{,/**}",
+        "destination": "/articles/",
+        "type": 301
+      },
+      {
+        "source": "/articles/why-the-dogeogotcha-makes-golden-paw-unique-KmT3nECt{,/**}",
+        "destination": "/articles/",
+        "type": 301
+      },
+      {
+        "source": "/articles/feature-update-doge-bank-wallet-is-live-Tep2m7GO{,/**}",
+        "destination": "/articles/",
+        "type": 301
+      },
+      {
+        "source": "/articles/best-crypto-faucets-2026-why-golden-paw-is-the-ultimate-choi-TjS328M9{,/**}",
+        "destination": "/articles/",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "**",
@@ -51,7 +88,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "frame-ancestors 'self'"
+            "value": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
           }
         ]
       },
@@ -72,7 +109,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "frame-ancestors 'self'"
+            "value": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
           }
         ]
       },
