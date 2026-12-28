@@ -1,8 +1,16 @@
 const express = require('express');
+const rateLimit = require('express-rate-limit');
 const { admin, verifyFirebaseToken } = require('../services/firebaseService');
 const { syncUserBalances } = require('../utils/dataConnectSync');
+const { logRewardEvent } = require('../utils/rewardAudit');
 
 const router = express.Router();
+
+const promoLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 10,
+  message: { success: false, error: 'Too many promo attempts, please wait a minute.' },
+});
 
 function getPromoReward(rolledNumber) {
   if (rolledNumber >= 900) return 0.10;
@@ -52,7 +60,7 @@ router.get('/today-promo', async (req, res) => {
 });
 
 // Endpoint to claim daily promo code
-router.post('/claim-promo', verifyFirebaseToken, async (req, res) => {
+router.post('/claim-promo', promoLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) {
       return res.status(401).json({ success: false, error: 'Authentication required' });
@@ -102,10 +110,16 @@ router.post('/claim-promo', verifyFirebaseToken, async (req, res) => {
       const currentXp = userData.xp || 0;
       const newXp = currentXp + 50; // Add some XP as bonus
 
+      let history = Array.isArray(userData.reward_history) ? [...userData.reward_history] : [];
+      history.unshift({ sector: 'Promo Code', amount: reward, timestamp: Date.now() });
+      if (history.length > 15) history = history.slice(0, 15);
+
       const updates = {
         doge_balance: newBalance,
         xp: newXp,
-        last_claimed_promo: activePromo.code
+        last_claimed_promo: activePromo.code,
+        reward_history: history,
+        total_earned: admin.firestore.FieldValue.increment(reward)
       };
       transaction.update(userRef, updates);
 
@@ -115,6 +129,11 @@ router.post('/claim-promo', verifyFirebaseToken, async (req, res) => {
     if (result && result.data) {
       syncUserBalances(uid, result.data, result.updates).catch(console.error);
     }
+
+    await logRewardEvent(uid, 'promo_code', result.reward, {
+      code: activePromo.code,
+      rolledNumber: result.rolledNumber
+    }).catch(console.error);
 
     res.json({
       success: true,

@@ -33,8 +33,8 @@ const runStakingReminderLogic = async () => {
       // Chunking if tokens > 500 isn't implemented here, assuming < 500 for simplicity or using sendEachForMulticast which handles up to 500
       const message = {
         notification: {
-          title: 'Golden Paw Staking 💰',
-          body: 'Your staking interest is ready! Harvest your yield now to keep it compounding for the next 24 hours.'
+          title: 'Golden Paw 🐾',
+          body: 'Your Bonus Vault bonus is ready to collect!'
         },
         tokens: tokens.slice(0, 500) // FCM limit per multicast
       };

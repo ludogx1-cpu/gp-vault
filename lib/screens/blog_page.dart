@@ -4,6 +4,7 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../src/blog_rules.dart';
 import '../src/theme_provider.dart';
 import '../widgets/newsletter_subscribe_widget.dart';
 import '../widgets/widgets.dart';
@@ -311,6 +312,7 @@ Thank you all for your patience and support!''',
         final List<Map<String, dynamic>> allPosts = List.from(defaultPosts);
         if (snapshot.hasData && snapshot.data!.docs.isNotEmpty) {
           for (var doc in snapshot.data!.docs) {
+            if (retiredPostIds.contains(doc.id)) continue;
             final data = Map<String, dynamic>.from(doc.data() as Map<String, dynamic>);
             data['id'] = doc.id;
             final topic = data['topic'] ?? (data['title'] ?? '');
@@ -335,7 +337,7 @@ Thank you all for your patience and support!''',
           itemBuilder: (context, index) {
             final post = allPosts[index];
             final docId = post['id']?.toString() ?? '';
-            final content = post['content'] ?? (post['message'] ?? '');
+            final content = cleanBlogContent((post['content'] ?? (post['message'] ?? '')).toString());
             final topic = post['topic'] ?? (post['title'] ?? 'Untitled');
             final externalUrl = post['external_url'];
             final createdAt = post[orderByField];

@@ -1,14 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeProvider extends ChangeNotifier {
+  static const _prefsKey = 'is_dark_mode';
   bool _isDarkMode = true;
 
   bool get isDarkMode => _isDarkMode;
 
+  Future<void> loadSavedTheme() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getBool(_prefsKey);
+      if (saved != null && saved != _isDarkMode) {
+        _isDarkMode = saved;
+        notifyListeners();
+      }
+    } catch (_) {
+      // Ignore storage failures and keep default dark mode.
+    }
+  }
+
   void toggleTheme() {
     _isDarkMode = !_isDarkMode;
     notifyListeners();
+    SharedPreferences.getInstance()
+        .then((prefs) => prefs.setBool(_prefsKey, _isDarkMode))
+        .catchError((_) => false);
   }
 
   // Dark mode gradient: 80% black to 20% amber, diagonal from top-left to bottom-right
@@ -37,6 +55,19 @@ class ThemeProvider extends ChangeNotifier {
       brightness: Brightness.light,
       useMaterial3: true,
       scaffoldBackgroundColor: Colors.white,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: kGold,
+        brightness: Brightness.light,
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: Colors.white,
+        titleTextStyle: TextStyle(
+          color: Colors.black87,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+        contentTextStyle: TextStyle(color: Colors.black87),
+      ),
     );
   }
 

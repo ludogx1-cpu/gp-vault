@@ -33,7 +33,7 @@ router.get('/unsubscribe/:uid/:token', async (req, res) => {
   const { uid, token } = req.params;
   if (!isValidUnsubscribeToken(uid, token)) {
     return res.status(400).send(page('Link not valid',
-      'This unsubscribe link is not valid. To stop emails, reply to any of our emails or contact goldenpaw.dogeadmin@gmail.com.'));
+      'This unsubscribe link is not valid. To stop emails, reply to any of our emails or contact support@goldenpaw.dog.'));
   }
 
   try {
@@ -46,14 +46,14 @@ router.get('/unsubscribe/:uid/:token', async (req, res) => {
     res.send(page('Unsubscribed Successfully', 'You have been removed from our mailing list. You will no longer receive these emails.'));
   } catch (error) {
     console.error('Error in unsubscribe route:', error);
-    res.status(500).send(page('Something went wrong', 'Please try again, or contact goldenpaw.dogeadmin@gmail.com.'));
+    res.status(500).send(page('Something went wrong', 'Please try again, or contact support@goldenpaw.dog.'));
   }
 });
 
 // Old unsigned links no longer unsubscribe anyone.
 router.get('/unsubscribe/:uid', (req, res) => {
   res.status(410).send(page('Link expired',
-    'This unsubscribe link has expired. To stop emails, reply to any of our emails or contact goldenpaw.dogeadmin@gmail.com.'));
+    'This unsubscribe link has expired. To stop emails, reply to any of our emails or contact support@goldenpaw.dog.'));
 });
 
 module.exports = router;

@@ -24,7 +24,7 @@
  * Products you can buy now are listed first.
  */
 window.GP_SHOP = {
-  contactEmail: 'goldenpaw.dogeadmin@gmail.com',
+  contactEmail: 'support@goldenpaw.dog',
 
   products: [
     {
@@ -55,7 +55,6 @@ window.GP_SHOP = {
       name: 'Dog Care Planner',
       price: '£5',
       blurb: 'A printable planner for walks, feeding, vet visits, meds and training progress.',
-      // TODO(owner): fill in so buyers can check the file works for them, e.g.
       preview: '/shop/previews/planner.jpg',
       details: ['PDF, 11 A4 pages', 'Print at home, in colour or black and white', 'Print extra weekly and monthly pages whenever you need them'],
       licence: 'For you and your own dogs.',
@@ -85,6 +84,14 @@ window.GP_SHOP = {
       price: '£15',
       blurb: 'Send us a photo of your dog and get a portrait back in the Golden Paw art style.',
       stripe: '',
+      preview: '/shop/previews/portrait.jpg',
+      previewNote: 'Example portraits in the Golden Paw dark gold & warm cream styles.',
+      details: [
+        'High-resolution A4 print-ready PDF + square PNG for social & phone',
+        'Choose Golden Paw Dark Gold or Warm Cream background, with your dog\'s name',
+        'Delivered by email within 48 hours of sending your photo',
+      ],
+      licence: 'For you and your family to print, frame and share.',
     },
     {
       id: 'groomer-kit',
@@ -92,7 +99,6 @@ window.GP_SHOP = {
       name: 'Groomer & Dog Walker Starter Kit',
       price: '£12',
       blurb: 'Editable price list, booking form, client card and 20 social post templates.',
-      // TODO(owner): add the file type, page count and the software needed to edit it.
       preview: '/shop/previews/groomer-kit.jpg',
       previewNote: 'Example: the price list filled in for a made-up groomer, and 4 of the 20 social posts.',
       details: ['ZIP download: 6 PDFs and 20 square social post images (1080 × 1080)', 'Price list, booking & consent form, client record card, loyalty cards (8 per sheet) and ready-made captions', 'Type straight into the PDFs with free Adobe Acrobat Reader or your web browser, then print or send'],

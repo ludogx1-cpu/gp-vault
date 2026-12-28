@@ -1,6 +1,11 @@
 const cron = require('node-cron');
 const { admin } = require('./firebaseService');
 
+// Hourly reminders made players switch notifications off. Each player now gets at
+// most one every 6 hours, even if /cron/trigger-pet-reminders is called more often.
+// The gap is slightly under 6 hours so a job that starts a little early still counts.
+const REMINDER_GAP_MS = 6 * 60 * 60 * 1000 - 10 * 60 * 1000;
+
 const runPetCareLogic = async () => {
   console.log('Running pet care reminder logic...');
   try {
@@ -17,14 +22,18 @@ const runPetCareLogic = async () => {
       return;
     }
 
+    const now = Date.now();
     const tokens = [];
+    const reminded = [];
     for (const petDoc of snapshot.docs) {
       const uid = petDoc.ref.parent.parent.id;
       const userDoc = await db.collection('users').doc(uid).get();
       if (userDoc.exists) {
         const data = userDoc.data();
-        if (data.fcm_token) {
+        const due = now - Number(data.last_pet_reminder || 0) >= REMINDER_GAP_MS;
+        if (data.fcm_token && due) {
           tokens.push(data.fcm_token);
+          reminded.push(userDoc.ref);
         }
       }
     }
@@ -40,6 +49,7 @@ const runPetCareLogic = async () => {
       };
 
       const response = await admin.messaging().sendEachForMulticast(message);
+      await Promise.all(reminded.map((ref) => ref.update({ last_pet_reminder: now })));
       console.log(`Pet reminder notifications sent to ${response.successCount} users.`);
     }
   } catch (error) {
@@ -48,10 +58,10 @@ const runPetCareLogic = async () => {
 };
 
 function startPetCronService() {
-  // Run every hour at the top of the hour
-  cron.schedule('0 * * * *', runPetCareLogic);
+  // Every 6 hours, UK time, leaving out 1am so nobody is woken up
+  cron.schedule('0 7,13,19 * * *', runPetCareLogic, { timezone: 'Europe/London' });
 
-  console.log('Pet Care Reminder Cron Service initialized (Runs every hour).');
+  console.log('Pet Care Reminder Cron Service initialized (Runs at 7am, 1pm and 7pm UK).');
 }
 
 module.exports = { startPetCronService, runPetCareLogic };

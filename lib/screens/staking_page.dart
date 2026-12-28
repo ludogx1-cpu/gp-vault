@@ -32,6 +32,8 @@ class _StakingPageState extends State<StakingPage> {
   bool _isProcessing = false;
 
   Future<void> _harvestInterest() async {
+    if (_isProcessing) return;
+    setState(() => _isProcessing = true);
     try {
       final response = await http.post(
         Uri.parse('${ApiConstants.baseUrl}/harvest'),
@@ -63,6 +65,8 @@ class _StakingPageState extends State<StakingPage> {
           backgroundColor: Colors.orange,
         ),
       );
+    } finally {
+      if (mounted) setState(() => _isProcessing = false);
     }
   }
 

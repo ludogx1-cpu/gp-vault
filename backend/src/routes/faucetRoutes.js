@@ -10,6 +10,12 @@ const faucetLimiter = rateLimit({
   message: { success: false, error: 'Too many requests, please try again later.' }
 });
 
+const withdrawLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 10,
+  message: { success: false, error: 'Too many withdrawal requests, please wait a minute.' }
+});
+
 router.post('/send-doge', faucetLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required for faucet claim' });
@@ -36,7 +42,7 @@ router.post('/claim-vault', faucetLimiter, verifyFirebaseToken, async (req, res)
   }
 });
 
-router.post('/withdraw', verifyFirebaseToken, async (req, res) => {
+router.post('/withdraw', withdrawLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required for withdrawal' });
     
@@ -48,7 +54,7 @@ router.post('/withdraw', verifyFirebaseToken, async (req, res) => {
   }
 });
 
-router.post('/bank/withdraw', verifyFirebaseToken, async (req, res) => {
+router.post('/bank/withdraw', withdrawLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required for bank withdrawal' });
     
@@ -60,7 +66,7 @@ router.post('/bank/withdraw', verifyFirebaseToken, async (req, res) => {
   }
 });
 
-router.post('/bank/transfer', verifyFirebaseToken, async (req, res) => {
+router.post('/bank/transfer', withdrawLimiter, verifyFirebaseToken, async (req, res) => {
   try {
     if (!req.user) return res.status(401).json({ success: false, error: 'Authentication required' });
     

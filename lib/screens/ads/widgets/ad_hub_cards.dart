@@ -208,7 +208,7 @@ class DepositWarningCard extends StatelessWidget {
           SizedBox(width: 15),
           Expanded(
             child: Text(
-              "IMPORTANT: Funds deposited here are strictly for purchasing advertising. They CANNOT be staked, transferred, or withdrawn back to FaucetPay.",
+              "IMPORTANT: Funds deposited here become Ad Credit for adverts and pet shop items. They CANNOT be added to the Bonus Vault, transferred, or withdrawn back to FaucetPay.",
               style: TextStyle(
                 color: Colors.red,
                 fontSize: 13,

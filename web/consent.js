@@ -123,32 +123,9 @@
   w.gpConsentQueue = { push: register };
   for (var i = 0; i < queued.length; i++) register(queued[i]);
 
-  // The Zaraz banner lives in a shadow root and uses 10-11px text; make it
-  // readable on phones.
-  function enlargeBannerText() {
-    var host = d.querySelector('.cf_modal_container');
-    var root = host && host.shadowRoot;
-    if (!root || root.getElementById('gp-consent-text')) return;
-    var style = d.createElement('style');
-    style.id = 'gp-consent-text';
-    style.textContent = '.cf_modal li, .cf_modal p, .cf_modal summary { font-size: 14px !important; line-height: 1.45 !important; }' +
-      ' .cf_modal .cf_label { font-size: 12px !important; }';
-    root.appendChild(style);
-  }
-  if (typeof MutationObserver === 'function') {
-    var observer = new MutationObserver(enlargeBannerText);
-    var startObserving = function () {
-      observer.observe(d.body, { childList: true });
-      enlargeBannerText();
-    };
-    if (d.body) startObserving();
-    else d.addEventListener('DOMContentLoaded', startObserving);
-  }
-
   d.addEventListener('zarazConsentAPIReady', apply);
   d.addEventListener('zarazConsentChoicesUpdated', apply);
   function applyIfReady() {
-    enlargeBannerText();
     if (w.zaraz && w.zaraz.consent && w.zaraz.consent.APIReady) apply();
   }
   applyIfReady();

@@ -104,7 +104,7 @@ class _AgeGateState extends State<AgeGate> {
                 const Text(
                   'Golden Paw is a virtual pet game with small Dogecoin rewards. '
                   'It is entertainment, not an investment or a way to make money. '
-                  'Golden Paw does not take deposits and is not authorised by the FCA. '
+                  'You never need to deposit money to play. Golden Paw is not a bank and is not authorised by the FCA. '
                   'The value of Dogecoin can go down as well as up. Nothing here is financial advice.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 12.5, height: 1.4, color: Colors.white70),

@@ -1,7 +1,11 @@
 const express = require('express');
 const cors = require('cors');
+const crypto = require('crypto');
+const helmet = require('helmet');
 const { admin } = require('./src/services/firebaseService');
 const { getDogePrice } = require('./src/services/priceService');
+const rateLimit = require('express-rate-limit');
+const { processAdDeposit } = require('./src/services/adDepositService');
 const faucetRoutes = require('./src/routes/faucetRoutes');
 const ptcRoutes = require('./src/routes/ptcRoutes');
 const adminRoutes = require('./src/routes/adminRoutes');
@@ -26,15 +30,26 @@ const { startStakingCronService } = require('./src/services/stakingCronService')
 const { startTreasuryMonitorService } = require('./src/services/treasuryMonitorService');
 const app = express();
 app.set('trust proxy', 1); // Trust the first proxy (Render) to fix X-Forwarded-For rate limit errors
+app.use(helmet({ crossOriginResourcePolicy: false }));
 // Stripe needs the raw request body to verify webhook signatures, so this
 // route is mounted before the JSON parser.
 app.use('/stripe', stripeRoutes);
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
-const allowedOrigins = process.env.CORS_ORIGINS
+const DEFAULT_PROD_ORIGINS = [
+  'https://goldenpaw.dog',
+  'https://www.goldenpaw.dog',
+  'chrome-extension://jipbdgaalpfljnaboeoanbfhhbjpnfli',
+];
+
+const configuredOrigins = process.env.CORS_ORIGINS
   ? process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)
   : [];
+
+const allowedOrigins = configuredOrigins.length > 0
+  ? configuredOrigins
+  : (process.env.NODE_ENV === 'production' ? DEFAULT_PROD_ORIGINS : []);
 
 app.use(
   cors({
@@ -63,7 +78,10 @@ const cronAuth = (req, res, next) => {
     console.warn('CRON_SECRET is not set in environment variables');
     return res.status(500).json({ success: false, error: 'Server configuration error' });
   }
-  if (req.headers['x-cron-secret'] !== secret) {
+  const provided = String(req.headers['x-cron-secret'] || '');
+  const expectedBuf = Buffer.from(secret, 'utf8');
+  const providedBuf = Buffer.from(provided, 'utf8');
+  if (expectedBuf.length !== providedBuf.length || !crypto.timingSafeEqual(expectedBuf, providedBuf)) {
     return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
   next();
@@ -109,9 +127,24 @@ app.get('/price', async (req, res) => {
   }
 });
 
-app.post('/ipn', async (req, res) => {
-  console.log('IPN received:', JSON.stringify(req.body || {}));
-  res.json({ success: true, message: 'IPN received' });
+// FaucetPay calls this when someone pays for Ad Balance ("Deposit USDT" on the
+// Ads page). A non-200 answer makes FaucetPay try again later.
+const ipnLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  message: { success: false, error: 'Too many requests' },
+});
+
+app.post('/ipn', ipnLimiter, async (req, res) => {
+  try {
+    const result = await processAdDeposit(req.body);
+    console.log('Ad deposit:', result);
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Ad deposit failed:', error.message);
+    const status = error.statusCode || 500;
+    res.status(status).json({ success: false, error: error.statusCode ? error.message : 'Deposit could not be processed' });
+  }
 });
 
 app.get('/get-updates', async (req, res) => {
