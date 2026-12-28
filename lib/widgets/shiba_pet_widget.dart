@@ -9,6 +9,7 @@ import '../api_constants.dart';
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'gpaws_ad_button.dart';
 import 'gpaws_layer.dart' show GpawsBadge;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'walk_treadmill_dialog.dart';
@@ -733,6 +734,7 @@ class _ShibaPetWidgetState extends State<ShibaPetWidget>
                         );
                       },
                     ),
+                    const GpawsAdButton(),
                     const SizedBox(height: 6),
                     PetStatBar(
                       label: "Attention",

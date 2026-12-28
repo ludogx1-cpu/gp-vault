@@ -1,8 +1,13 @@
 // GPAWS: Golden Paw loyalty points.
 //
 // A partly hidden golden paw appears now and then while a signed-in player
-// uses the app; tapping it collects one GPAW. They are loyalty points only:
-// they have no cash value and cannot be exchanged for DOGE or anything else.
+// uses the app; tapping it collects one GPAW. In the Android app, players can
+// also choose to watch an advert for GPAWS_PER_AD.
+//
+// They are loyalty points only. Google bans rewarding adverts with money or
+// crypto, so GPAWS must never turn into DOGE or USDT, be sent to another
+// player, or buy anything that pays or boosts DOGE (the current balls, collars
+// and tricks all do). There is nothing to spend them on yet.
 //
 // The server decides when a paw may appear and checks every collection:
 //   - at most MAX_PER_HOUR paws are handed out in any rolling hour
@@ -13,12 +18,14 @@
 //
 // User fields (server-owned; clients cannot write them):
 //   gpaws (balance), gpaws_lifetime, gpaws_recent (spawn times, ms),
-//   gpaws_next_at (ms), gpaws_active {id, created_ms, expires_ms}
+//   gpaws_next_at (ms), gpaws_active {id, created_ms, expires_ms},
+//   gpaws_ads {day, count} (rewarded adverts watched today, UTC)
 
 const crypto = require('crypto');
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { admin, verifyFirebaseToken } = require('../services/firebaseService');
+const { verifyCallback, isRewardedAdUnit } = require('../services/admobRewardService');
 
 const router = express.Router();
 
@@ -28,6 +35,8 @@ const MIN_GAP_MS = 6 * 60 * 1000;
 const MAX_GAP_MS = 15 * 60 * 1000;
 const VISIBLE_MS = 90 * 1000;
 const MIN_REACTION_MS = 1000;
+const GPAWS_PER_AD = 5;
+const MAX_ADS_PER_DAY = 5;
 
 const limiter = rateLimit({
   windowMs: 60 * 1000,
@@ -123,6 +132,67 @@ router.post('/collect', verifyFirebaseToken, requireUser, limiter, async (req, r
     if (error.status) return res.status(error.status).json({ success: false, error: error.message });
     console.error('gpaws collect error:', error.message || error);
     res.status(500).json({ success: false, error: 'Could not collect the paw.' });
+  }
+});
+
+const today = () => new Date(Date.now()).toISOString().slice(0, 10);
+const adsWatchedToday = d => (d.gpaws_ads && d.gpaws_ads.day === today() ? Number(d.gpaws_ads.count || 0) : 0);
+
+// How many rewarded adverts this player can still watch today. The app checks
+// this before offering one.
+router.get('/ad-status', verifyFirebaseToken, requireUser, limiter, async (req, res) => {
+  try {
+    const snap = await admin.firestore().collection('users').doc(req.user.uid).get();
+    const watched = snap.exists ? adsWatchedToday(snap.data()) : 0;
+    res.json({
+      success: true,
+      reward: GPAWS_PER_AD,
+      remaining: snap.exists ? Math.max(0, MAX_ADS_PER_DAY - watched) : 0,
+    });
+  } catch (error) {
+    console.error('gpaws ad status error:', error.message || error);
+    res.status(500).json({ success: false, error: 'Could not check for adverts.' });
+  }
+});
+
+// Google calls this when a player has finished a rewarded advert. Every advert
+// Google confirms is paid, even over the daily limit: a promised reward must
+// always be given, and the limit is applied before an advert is offered.
+router.get('/ad-reward', async (req, res) => {
+  try {
+    const params = await verifyCallback(req.originalUrl);
+    if (!params) return res.status(403).json({ success: false, error: 'Invalid signature.' });
+
+    // Signed by Google but not a player's reward (such as AdMob's "Verify URL"
+    // test). Answer 200 so Google doesn't retry.
+    const { user_id: uid, transaction_id: transactionId } = params;
+    if (!isRewardedAdUnit(params.ad_unit)
+      || !/^[A-Za-z0-9_-]{1,128}$/.test(uid || '')
+      || !/^[A-Za-z0-9_-]{1,128}$/.test(transactionId || '')) {
+      return res.json({ success: true, credited: false });
+    }
+
+    const db = admin.firestore();
+    const userRef = db.collection('users').doc(uid);
+    const rewardRef = db.collection('gpaws_ad_rewards').doc(transactionId);
+    const credited = await db.runTransaction(async tx => {
+      const reward = await tx.get(rewardRef);
+      const snap = await tx.get(userRef);
+      if (reward.exists || !snap.exists) return false; // already paid, or no such player
+      const d = snap.data();
+      tx.set(rewardRef, { uid, gpaws: GPAWS_PER_AD, created_ms: Date.now() });
+      tx.update(userRef, {
+        gpaws: Number(d.gpaws || 0) + GPAWS_PER_AD,
+        gpaws_lifetime: Number(d.gpaws_lifetime || 0) + GPAWS_PER_AD,
+        gpaws_ads: { day: today(), count: adsWatchedToday(d) + 1 },
+      });
+      return true;
+    });
+    res.json({ success: true, credited });
+  } catch (error) {
+    // Google tries again after an error.
+    console.error('gpaws ad reward error:', error.message || error);
+    res.status(500).json({ success: false, error: 'Could not add GPAWS.' });
   }
 });
 
