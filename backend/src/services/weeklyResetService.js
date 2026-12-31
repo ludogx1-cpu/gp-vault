@@ -2,7 +2,17 @@ const { admin } = require('./firebaseService');
 
 const PRIZES = [3, 2, 1, 0.5, 0.25];
 
+// The weekly leaderboard and its prizes are off unless LEADERBOARD_ON=true.
+// Before turning them back on, fix where the scores are read: pets save
+// weekly_time_above_40 in users/{uid}/pet/status, but this service and
+// leaderboardRoutes.js read it from users/{uid}, so the board stays empty.
+const leaderboardOn = () => process.env.LEADERBOARD_ON === 'true';
+
 function startWeeklyResetService() {
+  if (!leaderboardOn()) {
+    console.log('Weekly leaderboard is switched off.');
+    return;
+  }
   console.log("Weekly Reset Service started.");
 
   let lastProcessedWeek = -1;
@@ -92,4 +102,4 @@ async function processWeeklyReset() {
   console.log("Weekly leaderboard reset complete!");
 }
 
-module.exports = { startWeeklyResetService };
+module.exports = { startWeeklyResetService, leaderboardOn };

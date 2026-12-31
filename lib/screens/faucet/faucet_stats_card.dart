@@ -6,6 +6,7 @@ import '../../src/user_provider.dart';
 import '../../src/theme_provider.dart';
 import '../../src/reward_logic.dart';
 import '../../widgets/shiba_pet_widget.dart';
+import '../../src/features.dart';
 import 'leaderboard_preview.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
 
@@ -43,8 +44,10 @@ class FaucetStatsCard extends StatelessWidget {
                 children: [
                   const ShibaPetWidget(),
                   const SizedBox(height: 20),
-                  const LeaderboardPreview(),
-                  const SizedBox(height: 20),
+                  if (kLeaderboardOn) ...[
+                    const LeaderboardPreview(),
+                    const SizedBox(height: 20),
+                  ],
                   ListenableBuilder(
                     listenable: themeProvider,
                     builder: (context, _) {

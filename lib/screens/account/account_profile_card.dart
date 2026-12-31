@@ -102,7 +102,7 @@ class _AccountProfileCardState extends State<AccountProfileCard> {
             ),
             const SizedBox(height: 15),
             Text(
-              "Set a global username for the Leaderboard and Community Chat. You can only change this once every 3 months.",
+              "Set a username for the Community Chat.",
               style: TextStyle(
                 color: widget.isDark ? Colors.grey.shade400 : Colors.grey.shade600,
                 fontSize: 14,

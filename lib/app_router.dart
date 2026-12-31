@@ -17,6 +17,7 @@ import 'screens/book_of_dog/dogbook_pages.dart';
 import 'screens/dogeogotcha_instructions_page.dart';
 import 'screens/faucet_page.dart';
 import 'screens/leaderboard_page.dart';
+import 'src/features.dart';
 import 'screens/not_found_page.dart';
 import 'screens/offerwall_hub_page.dart';
 import 'screens/privacy_policy_page.dart';
@@ -129,6 +130,7 @@ final GoRouter appRouter = GoRouter(
         ),
         GoRoute(
           path: '/leaderboard',
+          redirect: (_, _) => kLeaderboardOn ? null : '/faucet',
           pageBuilder: (context, state) => const NoTransitionPage(child: LeaderboardPage()),
         ),
         GoRoute(

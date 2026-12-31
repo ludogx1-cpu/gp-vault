@@ -6,6 +6,12 @@
     "message": "Same friendly place for your real dog, with a shorter name. Your posts, dogs, followers and comments are all still there, and old links still work. We've also added dates to this updates board and tidied away some old notices."
   },
   {
+    "id": "2026-12-31-leaderboard-break",
+    "date": "2026-12-31",
+    "title": "The leaderboard is taking a break 🏆",
+    "message": "We've switched off the weekly pet leaderboard and its prizes while we plan something better. Your Shiba, XP, GPAWS and DOGE aren't affected. If you have an idea for it, tell us in the Suggestion Box."
+  },
+  {
     "id": "2026-12-28-calmer-reminders",
     "date": "2026-12-28",
     "title": "Calmer pet reminders 🔔",
@@ -16,6 +22,12 @@
     "date": "2026-12-28",
     "title": "Easier to use on your phone 📱",
     "message": "The home page and Studios pages have a proper phone menu, the cookie banner is easier to read, and Golden Paw remembers whether you like light or dark mode. The shop has a fresh look with new previews too."
+  },
+  {
+    "id": "2026-12-28-ad-balance",
+    "date": "2026-12-28",
+    "title": "Advertise with USDT 📣",
+    "message": "If you'd like to advertise on Golden Paw, you can now add USDT to your Ad Balance through FaucetPay, from the Ads page. Ad Credit can only be spent inside Golden Paw and can't be withdrawn. You never need to deposit anything to play."
   },
   {
     "id": "2026-12-28-terms",

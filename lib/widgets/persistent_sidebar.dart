@@ -1,6 +1,7 @@
 import '../api_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../src/features.dart';
 import '../src/theme_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -166,13 +167,14 @@ class PersistentSidebar extends StatelessWidget {
                       isExpanded: isExpanded,
                       onTap: () => _navigateTo(context, '/guide'),
                     ),
-                    SidebarNavItem(
-                      icon: Icons.leaderboard,
-                      title: 'Weekly Leaderboard',
-                      isDark: isDark,
-                      isExpanded: isExpanded,
-                      onTap: () => _navigateTo(context, '/leaderboard'),
-                    ),
+                    if (kLeaderboardOn)
+                      SidebarNavItem(
+                        icon: Icons.leaderboard,
+                        title: 'Weekly Leaderboard',
+                        isDark: isDark,
+                        isExpanded: isExpanded,
+                        onTap: () => _navigateTo(context, '/leaderboard'),
+                      ),
                     SidebarNavItem(
                       icon: Icons.group_add,
                       title: 'Referral Program',
