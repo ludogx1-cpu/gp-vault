@@ -12,7 +12,7 @@ import 'dogbook_widgets.dart';
 
 export 'dogbook_widgets.dart' show timeAgo;
 
-/// The Book Of Dog: Golden Paw's social feed for dogs.
+/// DogBook: Golden Paw's social feed for dogs.
 ///
 /// "For you" shows everyone's posts, newest first. "Following" shows posts
 /// from the dogs you follow. Reads come straight from Firestore; every change
@@ -166,7 +166,7 @@ class _BookOfDogPageState extends State<BookOfDogPage> {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: query.snapshots(),
       builder: (context, snap) {
-        if (snap.hasError) return _message('The Book Of Dog could not load. Please try again in a moment.');
+        if (snap.hasError) return _message('DogBook could not load. Please try again in a moment.');
         if (!snap.hasData) {
           return const SliverToBoxAdapter(
               child: Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator())));
@@ -254,7 +254,7 @@ class _BookOfDogPageState extends State<BookOfDogPage> {
               const Icon(Icons.pets, color: kGold, size: 28),
               const SizedBox(width: 10),
               const Expanded(
-                child: Text('The Book Of Dog',
+                child: Text('DogBook',
                     style: TextStyle(fontFamily: 'Outfit', fontSize: 22, fontWeight: FontWeight.w700)),
               ),
               if (_s.signedIn)
@@ -276,7 +276,7 @@ class _BookOfDogPageState extends State<BookOfDogPage> {
                 },
                 itemBuilder: (_) => [
                   if (_s.signedIn) const PopupMenuItem(value: 'dogs', child: Text('My dogs')),
-                  const PopupMenuItem(value: 'rules', child: Text('Book Of Dog rules')),
+                  const PopupMenuItem(value: 'rules', child: Text('DogBook rules')),
                   if (_s.signedIn && _s.blocked.isNotEmpty)
                     PopupMenuItem(value: 'unblock', child: Text('Show the ${_s.blocked.length} people I hid')),
                 ],

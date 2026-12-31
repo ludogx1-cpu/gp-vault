@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../src/friendly_date.dart';
 import '../../src/theme_provider.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
 
@@ -78,6 +79,7 @@ class UpdatesBox extends StatelessWidget {
                         child: Column(
                           children: allUpdates.asMap().entries.map((entry) {
                             var data = entry.value;
+                            final posted = data['timestamp'];
                             return Padding(
                               padding: const EdgeInsets.only(bottom: 15, right: 10, left: 10),
                               child: Column(
@@ -92,6 +94,16 @@ class UpdatesBox extends StatelessWidget {
                                       color: isDark ? Colors.white : Colors.black87,
                                     ),
                                   ),
+                                  if (posted is Timestamp) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      friendlyDate(posted.toDate()),
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: isDark ? kGold : kGold.shade900,
+                                      ),
+                                    ),
+                                  ],
                                   const SizedBox(height: 4),
                                   Text(
                                     data['content'] ?? (data['message'] ?? ''),

@@ -1,6 +1,6 @@
-name: Book Of Dog welcome post
+name: DogBook welcome post
 
-# Adds the "Zen" welcome post to The Book Of Dog, or swaps in new art when
+# Adds the "Zen" welcome post to DogBook, or swaps in new art when
 # IMAGE_VERSION in tools/dogbook/welcome_post.mjs changes. Run by hand; running it
 # again with no changes does nothing.
 on:
@@ -25,3 +25,4 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           node welcome_post.mjs
+          node rename_posts.mjs

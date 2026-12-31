@@ -136,7 +136,7 @@ service cloud.firestore {
                     && request.resource.data.timestamp == request.time;
     }
 
-    // The Book Of Dog. All writes go through the backend (moderated, like
+    // DogBook. All writes go through the backend (moderated, like
     // chat). Anyone can read visible posts and comments; hidden ones (reported
     // or awaiting review) are only readable by the Admin SDK. Queries must
     // filter on hidden == false.

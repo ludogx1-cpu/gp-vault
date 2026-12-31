@@ -13,7 +13,7 @@ class CookiePolicyPage extends StatelessWidget {
       "security and captcha cookies from Cloudflare, hCaptcha and Google, and a cookie that remembers your cookie choices.\n\n"
       "Only with your consent: Google Analytics, Google Tag Manager and Firebase Analytics (statistics), and AdRoll and the Facebook Pixel (personalised advertising). "
       "These are not loaded until you agree in the cookie banner.\n\n"
-      "Some adverts (Google AdSense, Adsterra, BitcoTasks) may set their own cookies when they load. Google ads follow your choice and show "
+      "Some adverts (Google AdSense, Adsterra) may set their own cookies when they load. Google ads follow your choice and show "
       "non-personalised ads if you say no.\n\n"
       "You can change your choices at any time with the \"Change cookie settings\" button in our Privacy Policy.";
 

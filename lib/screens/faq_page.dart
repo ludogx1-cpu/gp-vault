@@ -87,7 +87,7 @@ class FAQPage extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.all(15),
                             child: Text(
-                              "Once you reach the minimum withdrawal threshold of 1 DOGE in your Vault, you can navigate to your Profile, enter your FaucetPay Dogecoin address, and initiate an instant withdrawal.",
+                              "Once you reach the minimum withdrawal threshold of 1 DOGE in your Vault, you can navigate to your Profile, enter your FaucetPay Dogecoin address, and start a withdrawal. Larger withdrawals may need a manual check before they are sent.",
                               style: TextStyle(color: textColor),
                             ),
                           ),

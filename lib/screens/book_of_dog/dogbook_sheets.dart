@@ -25,7 +25,7 @@ Widget _rulesNote(BuildContext context) => Text.rich(
             baseline: TextBaseline.alphabetic,
             child: GestureDetector(
               onTap: () => context.push('/book-of-dog/rules'),
-              child: const Text('Book Of Dog rules',
+              child: const Text('DogBook rules',
                   style: TextStyle(fontSize: 12, color: _gold, decoration: TextDecoration.underline)),
             ),
           ),

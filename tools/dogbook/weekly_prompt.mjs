@@ -1,17 +1,12 @@
-// Zen's weekly prompt for The Book Of Dog.
-// Run every Monday by the "Book Of Dog weekly prompt" workflow. It:
+// Zen's weekly prompt for DogBook.
+// Run every Monday by the "DogBook weekly prompt" workflow. It:
 //   1. reports how last week's prompt went (posts and different owners), and
 //   2. posts this week's prompt from Zen, the Golden Paw Shiba.
 // Safe to run again in the same week: it won't post twice.
 // Needs FIREBASE_SA (service-account JSON). With DRY_RUN=1 it only writes the
 // picture to ./preview/ and prints the post, without touching the database.
-import crypto from 'node:crypto';
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import sharp from 'sharp';
+import { ADMIN_UID, housePostCard, openDogbook, preview, publishHousePost } from './house_post.mjs';
 
-const PROJECT = 'golden-paw-database';
-const BUCKET = `${PROJECT}.firebasestorage.app`;
-const ADMIN_UID = 'P8iffVqbUgetAVA4MdHVZ1CfvUv1'; // the admin can edit or delete it in the app
 const DRY_RUN = process.env.DRY_RUN === '1';
 
 // One prompt a week, in this order, then round again. Short and photo-friendly.
@@ -45,43 +40,11 @@ export function promptFor(monday) {
   return { number: n + 1, text: PROMPTS[n], week: weeks + 1 };
 }
 
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;');
-
-function wrap(text, max) {
-  const lines = [];
-  let line = '';
-  for (const word of text.split(' ')) {
-    if ((line + ' ' + word).trim().length > max) { lines.push(line); line = word; } else line = (line + ' ' + word).trim();
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-/** A 1080×1080 card: the prompt in large type, with Zen in the corner. */
-export async function promptCard(text) {
-  const shiba = await readFile(new URL('../../assets/shiba_young_adult_v2.png', import.meta.url));
-  const dog = await sharp(shiba).resize(470, 470, { fit: 'inside' }).toBuffer();
-  const lines = wrap(text, 22);
-  const size = lines.length > 4 ? 56 : 64;
-  const lineH = Math.round(size * 1.22);
-  const top = 250;
-  const tspans = lines.map((l, i) => `<tspan x="80" y="${top + i * lineH}">${esc(l)}</tspan>`).join('');
-  const svg = `<svg width="1080" height="1080" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1080" height="1080" fill="#f3ede2"/>
-    <rect x="40" y="40" width="1000" height="1000" rx="48" fill="none" stroke="#c99a1e" stroke-width="6"/>
-    <text x="80" y="150" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#b8860b">ZEN'S WEEKLY CHALLENGE</text>
-    <text font-family="DejaVu Sans, Arial, sans-serif" font-size="${size}" font-weight="bold" fill="#2b2213">${tspans}</text>
-    <text x="80" y="990" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#6b5a3a">The Book Of Dog · goldenpaw.dog</text>
-  </svg>`;
-  return sharp(Buffer.from(svg))
-    .composite([{ input: dog, left: 1080 - 470 - 60, top: 1080 - 470 - 70 }])
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toBuffer();
-}
+export const promptCard = text => housePostCard({ heading: "ZEN'S WEEKLY CHALLENGE", text, art: 'shiba_young_adult_v2.png' });
 
 export function captionFor(prompt) {
   return `📸 Zen's challenge this week: ${prompt.text}\n\n`
-    + 'Join in by sharing your own post in The Book Of Dog, and say hello to everyone else who does. '
+    + 'Join in by sharing your own post in DogBook, and say hello to everyone else who does. '
     + 'A new challenge arrives every Monday. 🐾';
 }
 
@@ -93,16 +56,12 @@ async function main() {
   const jpeg = await promptCard(prompt.text);
 
   if (DRY_RUN) {
-    await mkdir('preview', { recursive: true });
-    await writeFile(`preview/${id}.jpg`, jpeg);
+    await preview(id, jpeg);
     console.log(`[dry run] ${id} (prompt ${prompt.number}, week ${prompt.week})\n${caption}`);
     return;
   }
 
-  const { default: admin } = await import('firebase-admin');
-  admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)), storageBucket: BUCKET });
-  const db = admin.firestore();
-  const posts = db.collection('dogbook_posts');
+  const { admin, posts, db } = await openDogbook();
 
   // 1. How did last week go? Posts from players (not Golden Paw) since last Monday.
   const lastMonday = new Date(monday.getTime() - 7 * 864e5);
@@ -125,39 +84,14 @@ async function main() {
   }, { merge: true });
   if (process.env.GITHUB_STEP_SUMMARY) {
     const { appendFile } = await import('node:fs/promises');
-    await appendFile(process.env.GITHUB_STEP_SUMMARY, `### Book Of Dog\n${report}\n\nThis week: prompt ${prompt.number}, "${prompt.text}"\n`);
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, `### DogBook\n${report}\n\nThis week: prompt ${prompt.number}, "${prompt.text}"\n`);
   }
 
   // 2. This week's prompt (once only).
-  const ref = posts.doc(id);
-  if ((await ref.get()).exists) { console.log(`${id} is already posted; nothing to do.`); return; }
-  const path = `dogbook/${id}.jpg`;
-  const token = crypto.randomUUID();
-  await admin.storage().bucket().file(path).save(jpeg, {
-    resumable: false,
-    contentType: 'image/jpeg',
-    metadata: { cacheControl: 'public, max-age=31536000', metadata: { firebaseStorageDownloadTokens: token } },
+  const posted = await publishHousePost(admin, posts, {
+    id, jpeg, caption, extra: { prompt: true, prompt_number: prompt.number },
   });
-  const url = `https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o/${encodeURIComponent(path)}?alt=media&token=${token}`;
-  await ref.set({
-    uid: ADMIN_UID,
-    author_name: 'Golden Paw',
-    dog_id: '',
-    dog_name: 'Zen',
-    dog_photo_url: '',
-    caption,
-    images: [{ url, path }],
-    image_url: url,
-    image_path: path,
-    like_count: 0,
-    comment_count: 0,
-    share_count: 0,
-    report_count: 0,
-    hidden: false,
-    prompt: true,
-    prompt_number: prompt.number,
-    created_at: admin.firestore.FieldValue.serverTimestamp(),
-  });
+  if (!posted) { console.log(`${id} is already posted; nothing to do.`); return; }
   console.log(`Posted ${id}: ${prompt.text}`);
 }
 

@@ -78,7 +78,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage>
             Tab(icon: Icon(Icons.monitor_heart), text: "Reward Monitor"),
             Tab(icon: Icon(Icons.psychology), text: "AI Drafts"),
             Tab(icon: Icon(Icons.flag), text: "Chat Reports"),
-            Tab(icon: Icon(Icons.pets), text: "Book Of Dog Reports"),
+            Tab(icon: Icon(Icons.pets), text: "DogBook Reports"),
             Tab(icon: Icon(Icons.mail_outline), text: "Newsletter"),
           ],
         ),

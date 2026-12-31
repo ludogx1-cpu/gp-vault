@@ -17,7 +17,7 @@ Look after your Golden Paw Shiba from your toolbar: feed, play and boop your pet
 **Description:**
 Your Golden Paw Shiba, one click away in your Chrome toolbar.
 
-Golden Paw is a free virtual pet game for dog lovers. Raise your own Shiba, watch it grow, and share your real dog with a friendly community in The Book Of Dog. This extension lets you check on your pet without opening the full site.
+Golden Paw is a free virtual pet game for dog lovers. Raise your own Shiba, watch it grow, and share your real dog with a friendly community in DogBook. This extension lets you check on your pet without opening the full site.
 
 🐾 LOOK AFTER YOUR SHIBA
 • See your pet's hunger, happiness and energy at a glance
@@ -28,7 +28,7 @@ Golden Paw is a free virtual pet game for dog lovers. Raise your own Shiba, watc
 • Get a nudge when your Shiba is hungry, sad or tired
 
 📖 MORE FROM GOLDEN PAW
-• Jump straight to The Book Of Dog, where dog lovers share photos of their real dogs (with a new photo challenge from Zen every Monday)
+• Jump straight to DogBook, where dog lovers share photos of their real dogs (with a new photo challenge from Zen every Monday)
 • Quick link to our free dog care guide
 
 🪙 OPTIONAL EXTRA FOR ADULTS (18+)

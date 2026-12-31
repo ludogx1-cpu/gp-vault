@@ -26,7 +26,7 @@ class PickedPhoto {
 /// The public link to a post, for sharing.
 String dogbookPostUrl(String postId) => 'https://goldenpaw.dog/book-of-dog/post/$postId';
 
-/// The result of a Book Of Dog request: [ok] and either [data] or [error].
+/// The result of a DogBook request: [ok] and either [data] or [error].
 class DogbookResult {
   final bool ok;
   final String error;
@@ -35,7 +35,7 @@ class DogbookResult {
   const DogbookResult(this.ok, {this.error = '', this.data = const {}});
 }
 
-/// Calls the moderated Book Of Dog backend. Reads come straight from
+/// Calls the moderated DogBook backend. Reads come straight from
 /// Firestore; every change goes through here.
 class DogbookApi {
   static String get _base => '${ApiConstants.baseUrl}/dogbook';

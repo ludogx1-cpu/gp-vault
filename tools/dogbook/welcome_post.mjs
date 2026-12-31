@@ -1,4 +1,4 @@
-// Adds the Book Of Dog welcome post (run once by the "Book Of Dog welcome
+// Adds the DogBook welcome post (run once by the "DogBook welcome
 // post" workflow). Safe to run again: it does nothing if the post exists.
 // Needs FIREBASE_SA (service-account JSON) in the environment.
 import crypto from 'node:crypto';
@@ -42,8 +42,8 @@ async function uploadImage() {
 // The welcome dog is called Zen (it was Goldie). Re-running the workflow renames
 // an existing post in place, keeping its likes and comments.
 const DOG_NAME = 'Zen';
-const CAPTION = "Welcome to The Book Of Dog! 🐾 I'm Zen, the Golden Paw Shiba. "
-  + 'Share a photo of your dog and tell us their name. Every Monday I post a new photo challenge, so come back and join in. '
+const CAPTION = "Welcome to DogBook! 🐾 I'm Zen, the Golden Paw Shiba. "
+  + 'Share a photo of your dog and tell us their name. Every Monday I post a new photo challenge, with a tip or a question midweek, so come back and join in. '
   + 'Dogs only, be kind, and have fun!';
 
 const existing = await ref.get();

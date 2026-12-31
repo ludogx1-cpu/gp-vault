@@ -1,9 +1,87 @@
 [
   {
+    "id": "2026-12-31-dogbook",
+    "date": "2026-12-31",
+    "title": "The Book Of Dog is now DogBook 📖",
+    "message": "Same friendly place for your real dog, with a shorter name. Your posts, dogs, followers and comments are all still there, and old links still work. We've also added dates to this updates board and tidied away some old notices."
+  },
+  {
+    "id": "2026-12-28-calmer-reminders",
+    "date": "2026-12-28",
+    "title": "Calmer pet reminders 🔔",
+    "message": "Reminders from your Shiba now arrive at 7am, 1pm or 7pm UK time at most, instead of every hour, and never overnight. If you switched notifications off because there were too many, now's a good time to try them again."
+  },
+  {
+    "id": "2026-12-28-tidier-site",
+    "date": "2026-12-28",
+    "title": "Easier to use on your phone 📱",
+    "message": "The home page and Studios pages have a proper phone menu, the cookie banner is easier to read, and Golden Paw remembers whether you like light or dark mode. The shop has a fresh look with new previews too."
+  },
+  {
+    "id": "2026-12-28-terms",
+    "date": "2026-12-28",
+    "title": "Updated terms and one contact address ✉️",
+    "message": "We've updated our Terms and Privacy Policy, including how Ad Credit works and that larger withdrawals may need a manual check. For any question, big or small, email support@goldenpaw.dog."
+  },
+  {
+    "id": "2026-12-04-smoother",
+    "date": "2026-12-04",
+    "title": "Smoother and lighter ⚡",
+    "message": "Golden Paw now rests when nothing on the screen is moving, so pages feel quicker and use less battery."
+  },
+  {
+    "id": "2026-12-01-ad-free",
+    "date": "2026-12-01",
+    "title": "Go Ad-Free for £2.99 ✨",
+    "message": "You can now switch off banner, sponsor and in-app ads with one payment of £2.99, on the website and the Android app. It's completely optional, and your Shiba, GPAWS and rewards stay exactly the same. Find it on your Account page."
+  },
+  {
+    "id": "2026-12-01-new-guides",
+    "date": "2026-12-01",
+    "title": "New dog care guides 📚",
+    "message": "Six new free guides: your puppy's first week, living with a Shiba Inu, Christmas dangers, fireworks, loose-lead walking and looking after your dog's teeth. Find them at goldenpaw.dog/dog-care."
+  },
+  {
+    "id": "2026-12-01-fixes",
+    "date": "2026-12-01",
+    "title": "Footer links fixed 🔧",
+    "message": "Some links at the bottom of the page could freeze the website. That's fixed, and the back buttons on the Contact and Ad Hub pages work properly too."
+  },
+  {
+    "id": "2026-11-27-zen-challenge",
+    "date": "2026-11-27",
+    "title": "Zen's Monday photo challenge 📸",
+    "message": "Every Monday, Zen the Golden Paw Shiba sets a new photo challenge in DogBook. Share a photo of your own dog to join in."
+  },
+  {
+    "id": "2026-11-27-new-look",
+    "date": "2026-11-27",
+    "title": "A new icon and Chrome extension look 🧩",
+    "message": "Golden Paw has a new gold paw icon everywhere, and the Chrome extension has been restyled to match, so you can check on your Shiba from any tab."
+  },
+  {
+    "id": "2026-11-27-wallpapers",
+    "date": "2026-11-27",
+    "title": "Shiba Wallpaper Pack 🖼️",
+    "message": "12 Golden Paw Shiba wallpapers for phone and desktop, covering every life stage. In the shop for £3."
+  },
+  {
+    "id": "2026-11-24-animation-tool",
+    "date": "2026-11-24",
+    "title": "Make your own animations 🎬",
+    "message": "The Golden Paw Animation Creation Tool is now on our website. Turn videos into GIFs and sprite sheets for free, right in your browser."
+  },
+  {
+    "id": "2026-11-24-dog-care",
+    "date": "2026-11-24",
+    "title": "Dog care guide and Dog Walk Bingo 🦮",
+    "message": "Our free dog care guide covers feeding, walks, grooming, toxic foods and when to call the vet. Dog Walk Bingo is out in the shop too, for £2."
+  },
+  {
     "id": "2026-11-23-new-home-page",
     "date": "2026-11-23",
     "title": "A new home page 🏡",
-    "message": "Our home page has had a makeover to put the dogs first: meet the Shiba, watch the 8 life stages, see the latest Book Of Dog photos and find quick answers to common questions."
+    "message": "Our home page has had a makeover to put the dogs first: meet the Shiba, watch the 8 life stages, see the latest DogBook photos and find quick answers to common questions."
   },
   {
     "id": "2026-11-22-gpaws",
@@ -26,7 +104,7 @@
   {
     "id": "2026-11-21-book-of-dog-profiles",
     "date": "2026-11-21",
-    "title": "The Book Of Dog: profiles, follows and more 🐶",
+    "title": "DogBook: profiles, follows and more 🐶",
     "message": "Give your dog its own profile with a photo, breed, birthday and bio, follow your favourite dogs, share posts, reply to comments and get notifications. Join Zen's weekly photo challenge too!"
   },
   {
@@ -39,12 +117,12 @@
     "id": "2026-11-20-fewer-ads",
     "date": "2026-11-20",
     "title": "Fewer adverts, cleaner pages 🧹",
-    "message": "You asked and we listened: pop-ups, pop-unders and big banner adverts have gone, and your Account page is completely advert-free. Light mode now has a light grey header, sidebar and bottom bar."
+    "message": "You asked and we listened: pop-ups and pop-unders have gone, and your Account page is completely advert-free. Light mode now has a light grey header, sidebar and bottom bar."
   },
   {
     "id": "2026-11-19-book-of-dog-open",
     "date": "2026-11-19",
-    "title": "The Book Of Dog is open 📖",
-    "message": "Share photos of your real dog, give likes and leave kind comments. Find it in the Book Of Dog tab at the bottom of the screen. Dogs only, with reporting and moderation to keep it friendly."
+    "title": "DogBook is open 📖",
+    "message": "Share photos of your real dog, give likes and leave kind comments. Find it in the DogBook tab at the bottom of the screen. Dogs only, with reporting and moderation to keep it friendly."
   }
 ]

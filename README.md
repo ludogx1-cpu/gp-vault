@@ -1,6 +1,6 @@
-# 🐾 Golden Paw — Dogecoin Faucet & Pet Ecosystem
+# 🐾 Golden Paw — Virtual Shiba Pet Game & DogBook
 
-> Earn DOGE, stake in The Vault, grow your Shiba Inu companion, and watch the Golden Paw ecosystem reward you every step of the way.
+> Raise your own Shiba and share your real dog. A free virtual pet game and dog-lover community for adults (18+), made in the UK. Optional DOGE rewards are small, just for fun and not a way to make money.
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-💖%20GitHub%20Sponsors-ff69b4?style=for-the-badge&logo=github)](https://github.com/sponsors/ludogx1-cpu)
 [![Release](https://img.shields.io/github/v/release/ludogx1-cpu/gp-vault?style=for-the-badge&color=blue)](https://github.com/ludogx1-cpu/gp-vault/releases)

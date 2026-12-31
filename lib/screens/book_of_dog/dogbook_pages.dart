@@ -197,7 +197,7 @@ class DogbookPostPage extends StatelessWidget {
                 FilledButton(
                   style: FilledButton.styleFrom(backgroundColor: kGold, foregroundColor: Colors.black),
                   onPressed: () => context.go('/book-of-dog'),
-                  child: const Text('Go to The Book Of Dog'),
+                  child: const Text('Go to DogBook'),
                 ),
               ],
             );
@@ -222,7 +222,7 @@ class DogbookPostPage extends StatelessWidget {
                       child: TextButton.icon(
                         onPressed: () => context.go('/book-of-dog'),
                         icon: const Icon(Icons.pets, color: kGold),
-                        label: const Text('See more dogs in The Book Of Dog'),
+                        label: const Text('See more dogs in DogBook'),
                       ),
                     ),
                   ],

@@ -37,7 +37,7 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(deb
 final GlobalKey<NavigatorState> shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
 final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
-/// Shows The Book Of Dog in the bottom bar. Turn on once photo storage is
+/// Shows DogBook in the bottom bar. Turn on once photo storage is
 /// set up in Firebase (the page itself is reachable at /book-of-dog anyway).
 const bool kBookOfDogTab = true;
 
@@ -183,7 +183,7 @@ class MainScaffold extends StatelessWidget {
 
   static const List<(String, IconData, String)> _tabs = [
     ('/faucet', Icons.water_drop, 'Faucet'),
-    if (kBookOfDogTab) ('/book-of-dog', Icons.pets, 'Book Of Dog'),
+    if (kBookOfDogTab) ('/book-of-dog', Icons.pets, 'DogBook'),
     ('/staking', Icons.bolt, 'Bonus Vault'),
     ('/account', Icons.person, 'Account'),
   ];

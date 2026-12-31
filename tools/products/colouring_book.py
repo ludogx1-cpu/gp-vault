@@ -844,7 +844,7 @@ def draw_your_dog():
 
 def profile_page():
     img = new_page()
-    title(img, 'My dog profile', 'Fill in the facts about your dog — just like a Book Of Dog profile!')
+    title(img, 'My dog profile', 'Fill in the facts about your dog — just like a DogBook profile!')
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((W / 2 - 310, 275, W / 2 + 310, 790), radius=32, fill=TINT_ALT, outline=GOLD, width=6)
     draw_paw_motif(d, W / 2, 480, 40, BORDER_SOFT)

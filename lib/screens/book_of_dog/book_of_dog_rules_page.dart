@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/widgets.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
 
-/// The house rules for The Book Of Dog, and how reporting works.
+/// The house rules for DogBook, and how reporting works.
 class BookOfDogRulesPage extends StatelessWidget {
   const BookOfDogRulesPage({super.key});
 
@@ -32,14 +32,14 @@ class BookOfDogRulesPage extends StatelessWidget {
                   Icon(Icons.pets, color: kGold, size: 28),
                   SizedBox(width: 10),
                   Expanded(
-                    child: Text('Book Of Dog rules',
+                    child: Text('DogBook rules',
                         style: TextStyle(fontFamily: 'Outfit', fontSize: 24, fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
               const Text(
-                'The Book Of Dog is a friendly place for dog lovers aged 18 and over. '
+                'DogBook is a friendly place for dog lovers aged 18 and over. '
                 'To keep it that way:',
                 style: TextStyle(fontSize: 15, height: 1.4),
               ),
@@ -68,7 +68,7 @@ class BookOfDogRulesPage extends StatelessWidget {
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
               const Text(
-                'Anyone can see posts, dog profiles and comments in The Book Of Dog, including people who are not '
+                'Anyone can see posts, dog profiles and comments in DogBook, including people who are not '
                 'signed in. Other players can follow your dog, give paws, comment and share your posts. '
                 'You can edit or delete your own posts and comments at any time from the ⋮ menu, and delete a dog '
                 'profile (with all its posts) from My dogs.',

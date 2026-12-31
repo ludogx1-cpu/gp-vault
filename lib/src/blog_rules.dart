@@ -17,6 +17,12 @@ const Set<String> retiredPostIds = {
   'LCcJQAs2ybj7UTPvWQ1w', // The Temptation Shield (Golden Paw Bank)
   '9a2dNrkF6re7oPkrIDHP', // TimeWall Integration
   'vgR7C5bEif9BKx7Rx9Fo', // TimeWall Integration is LIVE!
+  'bxVZTePE3cdQWO83KVhY', // Staking Fixes (ends with a stray drafting note)
+  'cl3tLBdT9Pb3Hy4goEzk', // Bonus Sponsor link is not working (feature removed)
+  'IseDeQ2cmod2NH8cXfpX', // PTC & Bonus Sponsors Fully Fixed (feature removed)
+  '2GVATds7Hye6G2L8vYf8', // Untitled: old faucet reward amounts
+  'lTsvesLgcgtxm0jhJPYl', // Untitled: old boop reward amount
+  'J6d6CuLYi8c8h2s3nkvB', // Faucet reward "permanently" 0.004 DOGE (no longer true)
 };
 
 final RegExp _leakedHeader = RegExp(

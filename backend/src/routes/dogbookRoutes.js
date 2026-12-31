@@ -1,4 +1,4 @@
-// The Book Of Dog: Golden Paw's social feed for dogs.
+// DogBook: Golden Paw's social feed for dogs.
 //
 // Every write goes through this server, like chat does, so text can be
 // filtered, photos cleaned, banned accounts stopped, reports counted and
@@ -52,7 +52,7 @@ const LINK_REGEX = /(https?:\/\/|www\.)|\b[a-z0-9-]+\.(com|net|org|io|co|uk|xyz|
 
 function textProblem(text) {
   const lower = text.toLowerCase();
-  if (LINK_REGEX.test(lower)) return 'Links are not allowed in The Book Of Dog.';
+  if (LINK_REGEX.test(lower)) return 'Links are not allowed in DogBook.';
   if (BLOCKED_WORDS.test(lower)) return 'Please keep it friendly. That wording is not allowed.';
   return null;
 }
@@ -136,7 +136,7 @@ async function loadPoster(uid) {
   const snap = await col('users').doc(uid).get();
   const data = snap.exists ? snap.data() : {};
   if (data.dogbook_banned === true) {
-    throw httpError(403, 'Your account can no longer post in The Book Of Dog.');
+    throw httpError(403, 'Your account can no longer post in DogBook.');
   }
   const name = data.chat_username || data.username || data.display_name || 'Dog lover';
   return { author_name: String(name).slice(0, 30) };
@@ -186,7 +186,7 @@ async function deletePhoto(path) {
   try {
     await bucket().file(path).delete({ ignoreNotFound: true });
   } catch (e) {
-    console.error('Book Of Dog: could not delete photo', path, e.message || e);
+    console.error('DogBook: could not delete photo', path, e.message || e);
   }
 }
 
@@ -206,7 +206,7 @@ async function notify(toUid, fromUid, fields) {
       created_at: now(),
     });
   } catch (e) {
-    console.error('Book Of Dog: notification failed', e.message || e);
+    console.error('DogBook: notification failed', e.message || e);
   }
 }
 

@@ -53,7 +53,7 @@ class _LandingPageState extends State<LandingPage> {
           if (!isMobile)
             TextButton(
               onPressed: _browseBookOfDog,
-              child: Text('BOOK OF DOG',
+              child: Text('DOGBOOK',
                   style: TextStyle(color: gpChromeText(context), fontWeight: FontWeight.bold, fontSize: 15)),
             ),
           if (isMobile)
@@ -75,7 +75,7 @@ class _LandingPageState extends State<LandingPage> {
                 }
               },
               itemBuilder: (context) => const [
-                PopupMenuItem(value: 'book', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.menu_book_outlined), title: Text('The Book Of Dog'))),
+                PopupMenuItem(value: 'book', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.menu_book_outlined), title: Text('DogBook'))),
                 PopupMenuItem(value: 'login', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.login), title: Text('Log in'))),
                 PopupMenuItem(value: 'blog', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.article_outlined), title: Text('Blog'))),
                 PopupMenuItem(value: 'shop', child: ListTile(dense: true, contentPadding: EdgeInsets.zero, leading: Icon(Icons.storefront_outlined), title: Text('Shop'))),
@@ -216,7 +216,7 @@ class _LandingPageState extends State<LandingPage> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Adopt a pup, watch it grow from a sleepy baby to a wise old dog, and join a friendly community of dog lovers in The Book Of Dog.',
+          'Adopt a pup, watch it grow from a sleepy baby to a wise old dog, and join a friendly community of dog lovers in DogBook.',
           textAlign: isMobile ? TextAlign.center : TextAlign.left,
           style: TextStyle(fontSize: isMobile ? 16 : 19, color: _soft, height: 1.5),
         ),
@@ -248,7 +248,7 @@ class _LandingPageState extends State<LandingPage> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
               ),
               icon: const Icon(Icons.menu_book_outlined, color: kGold),
-              label: const Text('Browse The Book Of Dog', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              label: const Text('Browse DogBook', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             ),
           ],
         ),
@@ -354,7 +354,7 @@ class _LandingPageState extends State<LandingPage> {
     const steps = [
       (Icons.favorite, '1. Adopt your pup', 'Sign up free, choose a name, and meet your baby Shiba.'),
       (Icons.sports_tennis, '2. Care and play', 'Feed, play fetch, go on walks, collect collars and watch it grow.'),
-      (Icons.photo_camera_outlined, '3. Share and collect', 'Post your real dog in The Book Of Dog and collect GPAWS loyalty points.'),
+      (Icons.photo_camera_outlined, '3. Share and collect', 'Post your real dog in DogBook and collect GPAWS loyalty points.'),
     ];
     return Column(
       children: [
@@ -396,7 +396,7 @@ class _LandingPageState extends State<LandingPage> {
     );
   }
 
-  // 4. Fresh from The Book Of Dog: the latest real dog photos (public).
+  // 4. Fresh from DogBook: the latest real dog photos (public).
   Widget _freshFromBookOfDog(bool isMobile) {
     final query = FirebaseFirestore.instance
         .collection('dogbook_posts')
@@ -406,15 +406,18 @@ class _LandingPageState extends State<LandingPage> {
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: query.snapshots(),
       builder: (context, snap) {
-        final withPhotos = (snap.data?.docs ?? const [])
-            .where((d) => (d.data()['image_url'] ?? '').toString().isNotEmpty)
+        // Players' dogs first, then Zen's own posts from the Golden Paw team.
+        final photos = (snap.data?.docs ?? const [])
+            .where((d) => (d.data()['image_url'] ?? '').toString().isNotEmpty);
+        bool fromTeam(QueryDocumentSnapshot<Map<String, dynamic>> d) => d.data()['author_name'] == 'Golden Paw';
+        final withPhotos = [...photos.where((d) => !fromTeam(d)), ...photos.where(fromTeam)]
             .take(isMobile ? 4 : 6)
             .toList();
         if (withPhotos.isEmpty) return const SizedBox.shrink();
         final size = isMobile ? 150.0 : 160.0;
         return Column(
           children: [
-            _heading('Fresh from The Book Of Dog', 'Real dogs shared by real dog lovers. Come and say hello.'),
+            _heading('Fresh from DogBook', "Your dogs, plus challenges and tips from Zen, our Golden Paw Shiba. Come and say hello."),
             Wrap(
               alignment: WrapAlignment.center,
               spacing: 12,
@@ -629,7 +632,7 @@ class _LandingPageState extends State<LandingPage> {
   // 7. FAQ.
   Widget _faq() {
     const faqs = [
-      ('Is Golden Paw free?', 'Yes. Signing up, raising your Shiba and using The Book Of Dog are all free. You never need to deposit anything to play.'),
+      ('Is Golden Paw free?', 'Yes. Signing up, raising your Shiba and using DogBook are all free. You never need to deposit anything to play.'),
       ('What are GPAWS?', 'GPAWS are our loyalty points. Golden paws appear around the app (up to 5 an hour) and you tap them to collect. They have no cash value.'),
       ('Do I need to know anything about crypto?', 'No. Golden Paw is a virtual pet game and a dog-lover community first. Some optional extras for players aged 18+ involve small Dogecoin rewards, but they are entertainment, not an investment, and you never need to deposit anything.'),
       ('Who can join?', 'Golden Paw is for adults aged 18 and over.'),

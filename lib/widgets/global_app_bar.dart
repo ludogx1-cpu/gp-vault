@@ -164,7 +164,7 @@ String _currentPath(BuildContext context) {
 String? sectionForPath(String path) {
   const sections = <String, String>{
     '/faucet': 'Faucet',
-    '/book-of-dog': 'Book Of Dog',
+    '/book-of-dog': 'DogBook',
     '/staking': 'Bonus Vault',
     '/account': 'Account',
     '/walk-pet': 'Walk',
