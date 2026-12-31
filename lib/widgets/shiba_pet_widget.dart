@@ -20,6 +20,7 @@ import 'pet/pet_tabs_widget.dart';
 import 'pet/pet_stats_bar.dart';
 import 'pet/pet_xp_bar.dart';
 import 'pet/pet_sprite_widget.dart';
+import 'pet/pet_chat_button.dart';
 import 'pet/pet_collar_painter.dart';
 import 'package:gp_faucet/src/brand_colors.dart';
 
@@ -735,6 +736,7 @@ class _ShibaPetWidgetState extends State<ShibaPetWidget>
                       },
                     ),
                     const GpawsAdButton(),
+                    PetChatButton(petName: _petName),
                     const SizedBox(height: 6),
                     PetStatBar(
                       label: "Attention",
