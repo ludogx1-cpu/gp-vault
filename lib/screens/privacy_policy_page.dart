@@ -23,6 +23,7 @@ class PrivacyPolicyPage extends StatelessWidget {
           "• Analytics and advertising cookies are only used on the website if you agree to them in the cookie banner.\n"
           "• Pet walks use your location on your phone only. We just receive the distance walked.\n"
           "• Photos, posts and comments you share in DogBook are public. We remove location data from photos.\n"
+          "• If you chat with your AI Shiba, your messages are sent to our AI provider to write the replies. Please don't share personal details in the chat.\n"
           "• If you sign up for our newsletter, we send it with Substack. You can unsubscribe at any time.\n"
           "• We never sell your personal data.\n\n"
           "You can ask to see, correct or delete your data at any time by emailing support@goldenpaw.dog.",
