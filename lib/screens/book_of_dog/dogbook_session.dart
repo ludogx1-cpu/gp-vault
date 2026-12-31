@@ -34,9 +34,9 @@ class MyDog {
   }
 }
 
-/// What the signed-in player has done in The Book Of Dog: their dogs, the
+/// What the signed-in player has done in DogBook: their dogs, the
 /// posts they like, the dogs they follow, who they've hidden and how many
-/// notifications are unread. Shared by every Book Of Dog screen.
+/// notifications are unread. Shared by every DogBook screen.
 class DogbookSession extends ChangeNotifier {
   DogbookSession._() {
     _authSub = FirebaseAuth.instance.authStateChanges().listen((_) => _load());

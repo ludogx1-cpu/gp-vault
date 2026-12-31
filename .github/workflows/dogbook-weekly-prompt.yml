@@ -1,6 +1,6 @@
-name: Book Of Dog weekly prompt
+name: DogBook weekly prompt
 
-# Every Monday morning Zen posts a new photo challenge in The Book Of Dog, and the
+# Every Monday morning Zen posts a new photo challenge in DogBook, and the
 # run summary shows how last week's challenge went (posts, owners, returning owners).
 # Prompts and the card design: tools/dogbook/weekly_prompt.mjs. Safe to run by hand:
 # it never posts twice in the same week.

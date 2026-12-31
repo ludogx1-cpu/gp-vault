@@ -70,7 +70,7 @@ Future<void> dogbookBlock(BuildContext context, String uid, String name) async {
     builder: (ctx) => AlertDialog(
       title: Text('Hide posts from $name?'),
       content: const Text("You won't see their posts or comments any more. They won't be told. "
-          'You can undo this from the menu at the top of The Book Of Dog.'),
+          'You can undo this from the menu at the top of DogBook.'),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
         FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Hide them')),
@@ -297,7 +297,7 @@ Future<void> showShareMenu(BuildContext context, String postId, {required VoidCa
   if (choice == 'system') {
     try {
       final r = await SharePlus.instance.share(
-        ShareParams(text: 'Look at this dog on The Book Of Dog 🐾 $url', title: 'The Book Of Dog'),
+        ShareParams(text: 'Look at this dog on DogBook 🐾 $url', title: 'DogBook'),
       );
       if (r.status == ShareResultStatus.unavailable) copied = true;
     } catch (_) {

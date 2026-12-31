@@ -18,6 +18,11 @@
     ],
     "redirects": [
       {
+        "source": "/dogbook{,/**}",
+        "destination": "/book-of-dog",
+        "type": 302
+      },
+      {
         "source": "/articles/golden-paw-mid-month-newsletter-8qc4CyGg{,/**}",
         "destination": "/articles/",
         "type": 301

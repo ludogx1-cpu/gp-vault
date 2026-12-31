@@ -1,8 +1,13 @@
 const express = require('express');
 const { admin } = require('../services/firebaseService');
+const { leaderboardOn } = require('../services/weeklyResetService');
 const router = express.Router();
 
 router.get('/', async (req, res) => {
+  // Older versions of the app still ask for this and show the message.
+  if (!leaderboardOn()) {
+    return res.json({ success: false, error: 'The weekly leaderboard is taking a break while we plan something better.', leaderboard: [] });
+  }
   try {
     const snapshot = await admin.firestore().collection('users')
       .orderBy('weekly_time_above_40', 'desc')

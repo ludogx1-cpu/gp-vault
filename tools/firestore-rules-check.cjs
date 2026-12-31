@@ -111,7 +111,7 @@ test('signed-in users can report chat messages; nobody can read or forge reports
   assert.equal(read.status, 403);
 });
 
-test('Book Of Dog: visible posts are public, hidden ones and reports are not, and clients cannot write', async () => {
+test('DogBook: visible posts are public, hidden ones and reports are not, and clients cannot write', async () => {
   const id = `dog-${Date.now()}`;
   const auth = token(`${id}-u`);
   await expectStatus(write(`dogbook_posts/${id}-on`, { uid: 'a', dog_name: 'Rex', hidden: false }, 'owner'), 200);
@@ -176,7 +176,7 @@ test('newsletter: anyone can sign up with a valid email; nobody can read the lis
   assert.equal(signedInRead.status, 403);
 });
 
-test('Book Of Dog social: dog profiles, follows, comment likes and notifications', async () => {
+test('DogBook social: dog profiles, follows, comment likes and notifications', async () => {
   const id = `soc-${Date.now()}`;
   const me = `${id}-me`;
   const auth = token(me);

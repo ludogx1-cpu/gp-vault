@@ -43,10 +43,10 @@ Appy Pie offers two main ways to distribute apps:
 3. **Fill in App Details**:
    - **App Name**: `Golden Paw`
    - **Tagline / Short Description**: 
-     > `Earn DOGE, care for your virtual Shiba Inu pet, and grow your staking vault.`
-   - **Category**: Select `Finance`, `Entertainment`, or `Casual / Simulation Games`.
-   - **Content Rating**: Everyone / Teen (due to Dogecoin cryptocurrency rewards).
-   - **Tags / Keywords**: `doge, dogecoin, crypto faucet, shiba inu, staking, virtual pet, rewards`
+     > `Raise a virtual Shiba Inu pet and share your real dog. 18+. Just for fun.`
+   - **Category**: Select `Entertainment` or `Casual / Simulation Games` (not `Finance`: Golden Paw is a game).
+   - **Content Rating**: Adults only, 18+ (Golden Paw is for players aged 18 and over).
+   - **Tags / Keywords**: `shiba inu, virtual pet, dog, dog photos, dog lovers, pet game`
    - **Full Description**: Paste the content of [`fastlane/metadata/android/en-US/full_description.txt`](fastlane/metadata/android/en-US/full_description.txt).
 
 4. **Upload Graphics & Media**:

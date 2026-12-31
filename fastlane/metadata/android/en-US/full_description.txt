@@ -2,16 +2,15 @@ Welcome to Golden Paw — a virtual Shiba Inu pet game for adults (18+), with sm
 
 🐾 RAISE YOUR VIRTUAL SHIBA INU
 • Adopt your very own digital Shiba Inu companion.
-• Feed, bathe, pet, and play with your Shiba to keep its happiness and energy high.
-• Level up your pet through multiple evolution stages from puppyhood to majestic adult.
-• Equip stylish accessories, sunglasses, luxury coats, and royal crowns.
+• Feed, stroke and play with your Shiba to keep its happiness and energy high.
+• Watch it grow through 8 life stages, from a sleepy baby to a wise old dog.
+• Collect collars, teach it tricks, play fetch and go on walks.
 • Earn companion bonuses as your Shiba grows happier and stronger!
 
 🪙 DOGECOIN FAUCET & REWARDS
 • Claim DOGE directly from the faucet at regular intervals.
 • Daily check-in bonuses and milestone multiplier rewards.
-• Complete optional tasks and offerwalls for extra rewards.
-• Clean, transparent transactions with fast payouts to FaucetPay and personal Dogecoin wallets.
+• Withdraw to your own FaucetPay account.
 
 🎁 THE BONUS VAULT
 • A just-for-fun game feature: move DOGE you've collected from playing into the Bonus Vault and a small bonus builds up.
@@ -20,7 +19,7 @@ Welcome to Golden Paw — a virtual Shiba Inu pet game for adults (18+), with sm
 ✨ FEATURES AT A GLANCE
 • Seamless multi-platform synchronization across Android, Web, and Mobile.
 • Interactive pet animations and responsive sound effects.
-• Community leaderboards, achievements, and social quests.
+• DogBook: share photos of your real dog, follow other dogs and join a new photo challenge every Monday.
 • Safe, lightweight, and modern Flutter interface.
 
 Join the Golden Paw community and raise your Shiba!

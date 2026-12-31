@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../book_of_dog/dogbook_api.dart';
 
-/// Reported Book Of Dog posts, comments and dog profiles (Online Safety Act). Each reported
+/// Reported DogBook posts, comments and dog profiles (Online Safety Act). Each reported
 /// item appears once, with how many people reported it and why. Remove it,
 /// remove it and stop the author posting, or keep it (which un-hides it).
 /// Every decision is saved on the reports as a record.

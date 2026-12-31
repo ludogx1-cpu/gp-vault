@@ -9,12 +9,13 @@ admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.F
 const db = admin.firestore();
 const updates = JSON.parse(await readFile(new URL('../../content/updates.json', import.meta.url), 'utf8'));
 
-for (const u of updates) {
+for (const [i, u] of updates.entries()) {
   if (!/^[a-z0-9-]{4,80}$/.test(u.id) || !u.title || !u.message || !/^\d{4}-\d{2}-\d{2}$/.test(u.date)) {
     throw new Error(`Bad update: ${JSON.stringify(u)}`);
   }
-  // Midday UK time on the given date, so the newest shows first.
-  const timestamp = admin.firestore.Timestamp.fromDate(new Date(`${u.date}T12:00:00Z`));
+  // Midday UTC on the given date, less a second per place in the file, so the
+  // board keeps the file's order (newest first) when a day has several updates.
+  const timestamp = admin.firestore.Timestamp.fromMillis(Date.parse(`${u.date}T12:00:00Z`) - i * 1000);
   await db.collection('updates').doc(u.id).set({ title: u.title, message: u.message, timestamp });
   console.log('Saved', u.id);
 }

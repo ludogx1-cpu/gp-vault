@@ -17,6 +17,7 @@ import 'screens/book_of_dog/dogbook_pages.dart';
 import 'screens/dogeogotcha_instructions_page.dart';
 import 'screens/faucet_page.dart';
 import 'screens/leaderboard_page.dart';
+import 'src/features.dart';
 import 'screens/not_found_page.dart';
 import 'screens/offerwall_hub_page.dart';
 import 'screens/privacy_policy_page.dart';
@@ -37,7 +38,7 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(deb
 final GlobalKey<NavigatorState> shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
 final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
-/// Shows The Book Of Dog in the bottom bar. Turn on once photo storage is
+/// Shows DogBook in the bottom bar. Turn on once photo storage is
 /// set up in Firebase (the page itself is reachable at /book-of-dog anyway).
 const bool kBookOfDogTab = true;
 
@@ -129,6 +130,7 @@ final GoRouter appRouter = GoRouter(
         ),
         GoRoute(
           path: '/leaderboard',
+          redirect: (_, _) => kLeaderboardOn ? null : '/faucet',
           pageBuilder: (context, state) => const NoTransitionPage(child: LeaderboardPage()),
         ),
         GoRoute(
@@ -183,7 +185,7 @@ class MainScaffold extends StatelessWidget {
 
   static const List<(String, IconData, String)> _tabs = [
     ('/faucet', Icons.water_drop, 'Faucet'),
-    if (kBookOfDogTab) ('/book-of-dog', Icons.pets, 'Book Of Dog'),
+    if (kBookOfDogTab) ('/book-of-dog', Icons.pets, 'DogBook'),
     ('/staking', Icons.bolt, 'Bonus Vault'),
     ('/account', Icons.person, 'Account'),
   ];

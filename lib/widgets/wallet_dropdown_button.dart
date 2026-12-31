@@ -53,7 +53,7 @@ class WalletDropdownButton extends StatelessWidget {
                       ),
                     ),
                     const Text(
-                      "Faucet & Staking rewards — stakable",
+                      "Rewards you've collected by playing",
                       style: TextStyle(fontSize: 10, color: Colors.grey),
                     ),
                     const SizedBox(height: 8),
@@ -147,7 +147,7 @@ class WalletDropdownButton extends StatelessWidget {
                       ),
                     ),
                     const Text(
-                      "Storage only — no staking",
+                      "Closed to new deposits",
                       style: TextStyle(fontSize: 10, color: Colors.grey),
                     ),
                     const SizedBox(height: 8),
